@@ -1,6 +1,6 @@
 # totalScanX – Handbuch
 
-Version 2026.11.27.4 · Copyright © Rainer Brell
+Version 2026.11.29 · Copyright © Rainer Brell
 
 totalScanX hilft blinden und sehbehinderten Menschen, gedruckte Texte mit einem Scanner zu erfassen, in Text umzuwandeln und als Dokument zu lesen, zu bearbeiten und zu speichern. Ein Dokument besteht aus Seiten; jede Seite hat einen Text und (optional) das gescannte Originalbild. Wie eine Seite erfasst und erkannt wird, bestimmt das aktive **Profil**.
 
@@ -122,7 +122,8 @@ Ein Profil ist eine Sammlung von Einstellungen zum **Erfassen** und **Verarbeite
 - **Postsortierungsvorschau**: Erfasst nur die oberen 30 Prozent, ohne Spaltenerkennung, ersetzt die aktuelle Seite. Gedacht für Briefumschläge.
 - **Mehrseiten - Für jede Seite nachfragen**: Nach jeder Seite fragt ein Dialog: *Nächste Seite erfassen*, *Stapel umdrehen und Rückseiten erfassen* oder *Erfassung beenden*.
 - **Mehrseiten - Automatisch**: Wartet zwischen den Seiten die eingestellte Zeit (0 bis 25 Sekunden) und erfasst von selbst weiter. Esc oder die Schaltfläche „Anhalten“ öffnet den Mehrseiten-Dialog.
-- **Lyrik und Rezept**: Behält die Zeilenumbrüche des Originals bei.
+- **Gedicht und Rezept**: Behält die Zeilenumbrüche des Originals bei.
+- **Einzug - Stapel scannen**: Scannt alle Blätter, die im Einzug liegen, in einem Durchgang und fügt sie als Seiten an; der Cursor bleibt an der Lesestelle. Nur für Scanner mit Einzug.
 
 Standard-Profile können geändert, aber nicht gelöscht oder umbenannt werden; geänderte erscheinen mit dem Zusatz „geändert“ und lassen sich über **Werkseinstellungen wiederherstellen** zurücksetzen. Dazu gibt es zwei **spezielle Profile** („Bilddatei erkennen“ und „PDF-Datei“), die beim Öffnen solcher Dateien benutzt werden; von ihnen lassen sich nur die Verarbeitungseinstellungen ändern.
 
@@ -135,7 +136,9 @@ Die Liste zeigt alle Profile, das aktive mit „aktiv“. Schaltflächen: **Bear
 - **Erfassungsmodus**: „Eine Seite“ oder „Mehrere Seiten nacheinander“. Bei mehreren Seiten: **Nach jeder Seite nachfragen** oder **Automatisch nach der Wartezeit** mit der **Wartezeit zwischen den Seiten** (0 bis 25 Sekunden). Diese beiden Felder sind gesperrt, solange „Eine Seite“ gewählt ist.
 - **Farbmodus**: Farbe oder Graustufen.
 - **Auflösung**: 200, 300, 400, 500 oder 600 dpi. 300 dpi reicht für normalen Druck; 400 dpi bei sehr kleiner Schrift, wenn der Scanner optisch so hoch auflöst.
-- **Ganze Auflagefläche scannen** oder **Nur den oberen Teil scannen** (10 bis 90 Prozent von oben; das Feld ist gesperrt, solange die ganze Auflagefläche gescannt wird).
+- **Scanquelle**: **Vorlagenglas**, **Einzug: alle eingelegten Blätter** oder **Automatisch** (Einzug, wenn dort Papier liegt, sonst Vorlagenglas). Aus dem Einzug werden alle Blätter in einem Durchgang gescannt, jedes wird zu einer eigenen Seite. Leere Blätter werden übersprungen, die Ansage nennt ihre Zahl. Die Seitenlänge ist dabei A4. Esc bricht zwischen zwei Blättern ab. Hat der Scanner keinen Einzug oder liegt kein Papier darin, sagt eine Meldung das.
+- **Beidseitig scannen**: Nur beim Einzug. Vorder- und Rückseite jedes Blatts werden nacheinander als Seiten eingefügt, leere Rückseiten übersprungen.
+- **Ganze Auflagefläche scannen** oder **Nur den oberen Teil scannen** (nur Vorlagenglas) (10 bis 90 Prozent von oben; das Feld ist gesperrt, solange die ganze Auflagefläche gescannt wird).
 - **Namen des Profils ansagen, wenn der Scan beginnt** (so hören Sie, mit welchem Profil erfasst wird), **Signalton beim Start und Arbeitston während der Erfassung**, **Signalton, wenn der Scan fertig ist**, **Erfassten Text von NVDA vorlesen lassen** (nach der Meldung liest NVDA den Text; braucht die direkten NVDA-Ansagen; bei „Erfassen und lesen“ standardmäßig an).
 - **Neue Seite einfügen**: am Ende des Dokuments anhängen, nach der aktuellen Seite, vor der aktuellen Seite oder die aktuelle Seite ersetzen.
 
@@ -368,7 +371,7 @@ Bitte schicken Sie bei Problemen diese Datei mit.
 
 - **WIA** wird von fast allen Heimscannern unterstützt und ist die Standardschnittstelle von totalScanX.
 - Manche Scanner mit neuerem WIA-Treiber geben das Bild nur über die Scanschnittstelle heraus, die auch die Windows-eigenen Scanprogramme verwenden. totalScanX erkennt das selbst und scannt dann auf diesem Weg; Sie müssen nichts einstellen. Der erste Scan nach dem Einschalten kann dabei etwas länger dauern, weil der Scanner seine Lampe aufwärmt.
-- **TWAIN** wird ebenfalls unterstützt (Scan ohne Treiberoberfläche). Wichtig: Die Bitbreite des TWAIN-Treibers muss zu der des Programms passen. Viele Scannertreiber bringen nur ein 32-Bit-TWAIN-Modul mit; das sieht eine 64-Bit-Fassung von totalScanX nicht. Dann hilft die Nutzung über WIA oder eine 32-Bit-Fassung des Programms. Der TWAIN-Scan selbst ist bisher **nicht praktisch getestet**, weil auf dem Entwicklungsrechner keine TWAIN-Quelle sichtbar war.
+- **TWAIN** wird ebenfalls unterstützt (Scan ohne Treiberoberfläche). Wichtig: Die Bitbreite des TWAIN-Treibers muss zu der des Programms passen. Viele Scannertreiber bringen nur ein 32-Bit-TWAIN-Modul mit; das sieht eine 64-Bit-Fassung von totalScanX nicht. Dann hilft die Nutzung über WIA oder eine 32-Bit-Fassung des Programms. Der TWAIN-Scan ist mit einem Scanner mit 64-Bit-TWAIN-Treiber geprüft. Pro Erfassung wird eine Seite übernommen, auch wenn der Einzug mehrere Blätter enthält. Liefert der Treiber nach drei Minuten kein Bild, bricht totalScanX mit einer Meldung ab. Manche TWAIN-Treiber zeigen beim Scannen ein eigenes Fortschrittsfenster; danach kommt totalScanX von selbst wieder nach vorn.
 - Beide Schnittstellen erscheinen in der Geräteauswahl; dasselbe Gerät kann doppelt auftauchen.
 
 ## 16. Tastenübersicht
@@ -443,6 +446,9 @@ Nicht enthalten: Sprachausgabe und „Alles lesen“ (dafür ist der Screenreade
 
 ## Änderungsverlauf
 
+- 2026.11.29: Das Standard-Profil „Lyrik und Rezept“ heißt jetzt „Gedicht und Rezept“. Eigene Änderungen daran, die Wahl als aktives Profil und die Belegung einer Scannertaste werden übernommen.
+- 2026.11.29: Scanner mit Einzug: Neue Profil-Einstellungen **Scanquelle** (Vorlagenglas, Einzug oder automatisch) und **Beidseitig scannen**. Aus dem Einzug scannt totalScanX alle eingelegten Blätter in einem Durchgang, über WIA und TWAIN, und überspringt leere Seiten. Neues Standard-Profil „Einzug - Stapel scannen“.
+- 2026.11.29: Scannen über TWAIN funktioniert. Bisher kam beim Scannen mit einem TWAIN-Scanner die Fehlermeldung „Beim Scannen über TWAIN ist ein Fehler aufgetreten“. Außerdem wartet totalScanX jetzt, bis der Treiber das Bild fertig hat, und bricht nach drei Minuten ohne Bild mit einer Meldung ab. Nach jedem Scan holt sich totalScanX den Fokus zurück, falls das Fenster eines Scannertreibers ihn behalten hat. Bisher sagte der Screenreader dann nur den Programmnamen an.
 - 2026.11.27.4: Das Protokoll hält auch nach einem Update fest, ob die temporären Programmdateien der alten Version gelöscht wurden. Bisher fehlte dieser Eintrag, wenn die neue Version schon lief.
 - 2026.11.27.3: Keine neuen Funktionen. Mit dieser Version lässt sich prüfen, dass das Update jetzt ohne sichtbare Fenster abläuft.
 - 2026.11.27.2: Während eines Updates öffnete sich jede Sekunde kurz ein Fenster „timeout … Eingabeaufforderung“ und nahm den Fokus. Danach las der Screenreader weiter den Explorer vor, obwohl die neue Version schon vorn war. Das Update läuft jetzt ganz ohne sichtbares Fenster. Außerdem meldet totalScanX beim Start den Fokus so, dass der Screenreader das Programmfenster sicher ansagt.
