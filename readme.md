@@ -1,6 +1,6 @@
 # totalScanX – Handbuch
 
-Version 2026.11.30 · Copyright © Rainer Brell
+Version 2026.11.30.1 · Copyright © Rainer Brell
 
 totalScanX hilft blinden und sehbehinderten Menschen, gedruckte Texte mit einem Scanner zu erfassen, in Text umzuwandeln und als Dokument zu lesen, zu bearbeiten und zu speichern. Ein Dokument besteht aus Seiten; jede Seite hat einen Text und (optional) das gescannte Originalbild. Wie eine Seite erfasst und erkannt wird, bestimmt das aktive **Profil**.
 
@@ -446,6 +446,7 @@ Nicht enthalten: Sprachausgabe und „Alles lesen“ (dafür ist der Screenreade
 
 ## Änderungsverlauf
 
+- 2026.11.30.1: Nach einem Scan über TWAIN bleibt totalScanX im Vordergrund. Bisher gab der Scannertreiber den Fokus manchmal an ein anderes Programm weiter, etwa an den Explorer. Das gilt auch für „Ausrichtung prüfen“ und „Nur Bild erfassen“. Wechseln Sie während des Scans selbst in ein anderes Programm, bleibt es dabei.
 - 2026.11.30: Nach der Meldung „Failed to remove temporary directory“ beim Schließen räumt totalScanX die übrig gebliebenen temporären Dateien jetzt selbst auf. Das Protokoll nennt das Programm, das sie beim Beenden noch geöffnet hatte.
 - 2026.11.30: TWAIN-Scanner werden jetzt auch auf Rechnern gefunden, auf denen der TWAIN-Quellenverwalter fehlt; totalScanX bringt ihn selbst mit. Bisher erschienen solche Scanner nur über WIA. Das Protokoll nennt außerdem die TWAIN-Treiber, die auf dem Rechner liegen.
 - 2026.11.29: Das Standard-Profil „Lyrik und Rezept“ heißt jetzt „Gedicht und Rezept“. Eigene Änderungen daran, die Wahl als aktives Profil und die Belegung einer Scannertaste werden übernommen.
