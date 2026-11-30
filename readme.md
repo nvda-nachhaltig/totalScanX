@@ -1,6 +1,6 @@
 # totalScanX – Handbuch
 
-Version 2026.11.29 · Copyright © Rainer Brell
+Version 2026.11.30 · Copyright © Rainer Brell
 
 totalScanX hilft blinden und sehbehinderten Menschen, gedruckte Texte mit einem Scanner zu erfassen, in Text umzuwandeln und als Dokument zu lesen, zu bearbeiten und zu speichern. Ein Dokument besteht aus Seiten; jede Seite hat einen Text und (optional) das gescannte Originalbild. Wie eine Seite erfasst und erkannt wird, bestimmt das aktive **Profil**.
 
@@ -361,7 +361,7 @@ Ist es eingeschaltet, schreibt das Programm in **`totalScanX.log`** im Programmo
 - die **einzelnen Schritte einer Erfassung**: die Einstellungen des verwendeten Profils, Scan, Ausrichtung (Drehung), Entsprenkeln, die gewählte Erkennungssprache samt Konfidenzwerten, Dauer und Zahl der erkannten Wörter je Seite,
 - beim Start außerdem die Größe der Sprachdaten (Deutsch, Englisch),
 - zu den **Scannertasten**: für welche Tasten sich totalScanX beim Scanner angemeldet hat, wohin Windows die Tasten laut Treiber schickt, welche anderen Scanprogramme bei Windows für die Tasten eingetragen sind und ob sie laufen, sowie jeder Tastendruck, der bei totalScanX ankommt,
-- beim Beenden: ob noch Hilfsprogramme oder Hintergrundaufgaben laufen und ob ein anderes Programm noch Dateien des Programms geöffnet hält. Kurz nach dem Beenden wird außerdem eingetragen, ob die temporären Programmdateien vollständig gelöscht werden konnten. Das hilft, wenn beim Schließen die Meldung „Failed to remove temporary directory“ erscheint.
+- beim Beenden: ob noch Hilfsprogramme oder Hintergrundaufgaben laufen und ob ein anderes Programm noch Dateien des Programms geöffnet hält. Kurz nach dem Beenden wird außerdem eingetragen, welches Programm in diesem Moment noch temporäre Programmdateien geöffnet hat und ob sie vollständig gelöscht werden konnten. Übrig gebliebene Dateien räumt totalScanX danach selbst auf. Das hilft, wenn beim Schließen die Meldung „Failed to remove temporary directory“ erscheint.
 
 Der **Inhalt Ihrer Dokumente und getippte Buchstaben werden nicht protokolliert**; Zeichen, die Sie nur eintippen, und der erkannte Text bleiben außen vor. Aufgezeichnet werden nur Sondertasten und Tastenkombinationen sowie Wortanzahlen.
 
@@ -371,7 +371,7 @@ Bitte schicken Sie bei Problemen diese Datei mit.
 
 - **WIA** wird von fast allen Heimscannern unterstützt und ist die Standardschnittstelle von totalScanX.
 - Manche Scanner mit neuerem WIA-Treiber geben das Bild nur über die Scanschnittstelle heraus, die auch die Windows-eigenen Scanprogramme verwenden. totalScanX erkennt das selbst und scannt dann auf diesem Weg; Sie müssen nichts einstellen. Der erste Scan nach dem Einschalten kann dabei etwas länger dauern, weil der Scanner seine Lampe aufwärmt.
-- **TWAIN** wird ebenfalls unterstützt (Scan ohne Treiberoberfläche). Wichtig: Die Bitbreite des TWAIN-Treibers muss zu der des Programms passen. Viele Scannertreiber bringen nur ein 32-Bit-TWAIN-Modul mit; das sieht eine 64-Bit-Fassung von totalScanX nicht. Dann hilft die Nutzung über WIA oder eine 32-Bit-Fassung des Programms. Der TWAIN-Scan ist mit einem Scanner mit 64-Bit-TWAIN-Treiber geprüft. Pro Erfassung wird eine Seite übernommen, auch wenn der Einzug mehrere Blätter enthält. Liefert der Treiber nach drei Minuten kein Bild, bricht totalScanX mit einer Meldung ab. Manche TWAIN-Treiber zeigen beim Scannen ein eigenes Fortschrittsfenster; danach kommt totalScanX von selbst wieder nach vorn.
+- **TWAIN** wird ebenfalls unterstützt (Scan ohne Treiberoberfläche). Wichtig: Die Bitbreite des TWAIN-Treibers muss zu der des Programms passen. Viele Scannertreiber bringen nur ein 32-Bit-TWAIN-Modul mit; das sieht eine 64-Bit-Fassung von totalScanX nicht. Dann hilft die Nutzung über WIA oder eine 32-Bit-Fassung des Programms. Den TWAIN-Quellenverwalter, den Windows in der 64-Bit-Fassung nicht mitbringt, enthält totalScanX selbst (TWAIN Working Group, freie Lizenz LGPL); ein Scanner mit 64-Bit-TWAIN-Treiber erscheint deshalb auch dann in der Geräteauswahl, wenn sonst kein Programm auf dem Rechner TWAIN eingerichtet hat. Welche TWAIN-Treiber auf dem Rechner liegen, steht im Protokoll. Der TWAIN-Scan ist mit einem Scanner mit 64-Bit-TWAIN-Treiber geprüft. Pro Erfassung wird eine Seite übernommen, auch wenn der Einzug mehrere Blätter enthält. Liefert der Treiber nach drei Minuten kein Bild, bricht totalScanX mit einer Meldung ab. Manche TWAIN-Treiber zeigen beim Scannen ein eigenes Fortschrittsfenster; danach kommt totalScanX von selbst wieder nach vorn.
 - Beide Schnittstellen erscheinen in der Geräteauswahl; dasselbe Gerät kann doppelt auftauchen.
 
 ## 16. Tastenübersicht
@@ -446,6 +446,8 @@ Nicht enthalten: Sprachausgabe und „Alles lesen“ (dafür ist der Screenreade
 
 ## Änderungsverlauf
 
+- 2026.11.30: Nach der Meldung „Failed to remove temporary directory“ beim Schließen räumt totalScanX die übrig gebliebenen temporären Dateien jetzt selbst auf. Das Protokoll nennt das Programm, das sie beim Beenden noch geöffnet hatte.
+- 2026.11.30: TWAIN-Scanner werden jetzt auch auf Rechnern gefunden, auf denen der TWAIN-Quellenverwalter fehlt; totalScanX bringt ihn selbst mit. Bisher erschienen solche Scanner nur über WIA. Das Protokoll nennt außerdem die TWAIN-Treiber, die auf dem Rechner liegen.
 - 2026.11.29: Das Standard-Profil „Lyrik und Rezept“ heißt jetzt „Gedicht und Rezept“. Eigene Änderungen daran, die Wahl als aktives Profil und die Belegung einer Scannertaste werden übernommen.
 - 2026.11.29: Scanner mit Einzug: Neue Profil-Einstellungen **Scanquelle** (Vorlagenglas, Einzug oder automatisch) und **Beidseitig scannen**. Aus dem Einzug scannt totalScanX alle eingelegten Blätter in einem Durchgang, über WIA und TWAIN, und überspringt leere Seiten. Neues Standard-Profil „Einzug - Stapel scannen“.
 - 2026.11.29: Scannen über TWAIN funktioniert. Bisher kam beim Scannen mit einem TWAIN-Scanner die Fehlermeldung „Beim Scannen über TWAIN ist ein Fehler aufgetreten“. Außerdem wartet totalScanX jetzt, bis der Treiber das Bild fertig hat, und bricht nach drei Minuten ohne Bild mit einer Meldung ab. Nach jedem Scan holt sich totalScanX den Fokus zurück, falls das Fenster eines Scannertreibers ihn behalten hat. Bisher sagte der Screenreader dann nur den Programmnamen an.
