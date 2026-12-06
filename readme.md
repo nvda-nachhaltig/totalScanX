@@ -1,10 +1,34 @@
 # totalScanX – Handbuch
 
-Version 2026.12.03 · Copyright © Rainer Brell
+Version 2026.12.06 · Copyright © Rainer Brell
 
-totalScanX hilft blinden und sehbehinderten Menschen, gedruckte Texte mit einem Scanner zu erfassen, in Text umzuwandeln und als Dokument zu lesen, zu bearbeiten und zu speichern. Ein Dokument besteht aus Seiten; jede Seite hat einen Text und (optional) das gescannte Originalbild. Wie eine Seite erfasst und erkannt wird, bestimmt das aktive **Profil**.
+**Papier auflegen, Leertaste drücken, lesen.** So einfach kommt Gedrucktes mit totalScanX zu Ihnen: der Brief vom Amt, die Rechnung, das Lieblingsrezept oder ein ganzes Buch. totalScanX ist für blinde und sehbehinderte Menschen gemacht und lässt sich vollständig mit der Tastatur bedienen. Liegt das Blatt auf dem Kopf, dreht das Programm es von selbst richtig herum.
 
-Das Programm gibt keine Sprache aus. Dafür ist ein Screenreader wie NVDA gedacht, der den Text im Textfeld und die Statusleiste vorliest.
+### Das Glanzstück: die KI auf Ihrem eigenen Rechner
+
+Auf Wunsch richtet totalScanX eine künstliche Intelligenz direkt auf Ihrem Computer ein. Ohne Konto, ohne Abo, und Ihre Briefe werden dafür nicht ins Internet geschickt. Damit können Sie:
+
+- **Post in Sekunden verstehen:** F3 nennt Absender, Datum, Art des Schreibens, Betrag und Frist.
+- **Den Text einfach fragen:** „Bis wann muss ich kündigen?“ Mit F2 stellen Sie Ihre Frage, und die KI sucht die Antwort im Text.
+- **Langes kurz machen:** Zusammenfassen, in Stichpunkte fassen, in leichter Sprache erklären oder zwischen Deutsch und Englisch übersetzen. Auch eigene Anweisungen sind möglich.
+- **Schwierige Vorlagen lesen:** Beim Profil „Erfassen mit KI“ liest die KI die gescannte Seite selbst. Das hilft oft, wenn die normale Texterkennung nicht weiterkommt.
+
+Auch eine KI kann sich irren. Prüfen Sie wichtige Beträge und Fristen deshalb im Originaltext.
+
+### Und das steckt noch drin
+
+- **Hörbuch selbst gemacht:** F8 macht aus Ihrem Dokument eine MP3-Datei für Telefon oder Abspielgerät, für das Sofa, den Zug oder den Spaziergang.
+- **Lesezeichen:** Mit Strg+F9 merken Sie sich eine Stelle, mit F9 sind Sie wieder dort, auch im dicksten Buch.
+- **Korrekturwörterbuch:** Wird ein Wort immer wieder falsch erkannt, tragen Sie es einmal ein. Ab dann verbessert totalScanX es bei jedem Scan. Das Wörterbuch können Sie auch an Freunde weitergeben.
+- **Alles wiederfinden:** F7 durchsucht alle gespeicherten Dokumente auf einmal. Wo war noch gleich der Garantieschein?
+- **Kopierer und Großdruck:** Das Profil „Kopie drucken“ macht aus Scanner und Drucker einen Kopierer. Text druckt totalScanX auf Wunsch in großer Schrift.
+- **Scannen auf Knopfdruck:** Hat Ihr Scanner passende Tasten, starten Sie damit direkt Ihr Lieblingsprofil.
+
+### Gut zu wissen
+
+Ein Dokument besteht aus Seiten; jede Seite hat einen Text und auf Wunsch das gescannte Originalbild. Wie eine Seite erfasst und erkannt wird, bestimmt das aktive **Profil**. Zum Vorlesen am Bildschirm ist ein Screenreader wie NVDA gedacht; eine eigene Sprachausgabe hat das Programm dafür nicht.
+
+Viel Freude beim Entdecken!
 
 ---
 
@@ -24,6 +48,7 @@ Mit den Links springen Sie direkt zum Kapitel. Im Handbuch (F1) bewegt sich der 
   - [Profil-Einstellungen (Liste)](#profil-einstellungen-liste)
   - [Registerkarte „Erfassen“ (Strg+Tab wechselt die Registerkarte)](#registerkarte-erfassen-strgtab-wechselt-die-registerkarte)
   - [Registerkarte „Verarbeitung“](#registerkarte-verarbeitung)
+  - [Registerkarte „Kopie“](#registerkarte-kopie)
 - [6. Mehrseitenerfassung](#6-mehrseitenerfassung)
 - [7. Dokumente und Dateien](#7-dokumente-und-dateien)
   - [Vorschlag für den Dateinamen](#vorschlag-für-den-dateinamen)
@@ -39,8 +64,7 @@ Mit den Links springen Sie direkt zum Kapitel. Im Handbuch (F1) bewegt sich der 
 - [14. Protokolldatei](#14-protokolldatei)
 - [15. Scanner: WIA und TWAIN](#15-scanner-wia-und-twain)
 - [16. Tastenübersicht](#16-tastenübersicht)
-- [17. Was totalScanX (noch) nicht kann](#17-was-totalscanx-noch-nicht-kann)
-- [18. Fehlersuche](#18-fehlersuche)
+- [17. Fehlersuche](#17-fehlersuche)
 - [Änderungsverlauf](#änderungsverlauf)
 
 ---
@@ -124,8 +148,9 @@ Ein Profil ist eine Sammlung von Einstellungen zum **Erfassen** und **Verarbeite
 - **Mehrseiten - Automatisch**: Wartet zwischen den Seiten die eingestellte Zeit (0 bis 25 Sekunden) und erfasst von selbst weiter. Esc oder die Schaltfläche „Anhalten“ öffnet den Mehrseiten-Dialog.
 - **Gedicht und Rezept**: Behält die Zeilenumbrüche des Originals bei.
 - **Einzug - Stapel scannen**: Scannt alle Blätter, die im Einzug liegen, in einem Durchgang und fügt sie als Seiten an; der Cursor bleibt an der Lesestelle. Nur für Scanner mit Einzug.
+- **Kopie drucken**: Arbeitet wie ein Kopierer: scannt eine Seite vom Vorlagenglas und druckt sie sofort, ohne Texterkennung und ohne Dialog. Das Programm sagt den Drucker an. Das Dokument bleibt unverändert. Eine leere Seite wird gemeldet und nicht gedruckt; so merken Sie, wenn das Blatt falsch herum liegt. Die Kopie hat Originalgröße; wie bei jedem Kopierer fehlt ein schmaler Rand. Nur wenn die Scanfläche deutlich größer als das Papier ist, wird verkleinert. Tipp: Legen Sie das Profil auf die Kopiertaste Ihres Scanners (Abschnitt 11). Ist in Windows ein PDF-Drucker als Standard eingestellt, wählen Sie im Profil auf der Registerkarte „Kopie“ Ihren Papierdrucker.
 
-Standard-Profile können geändert, aber nicht gelöscht oder umbenannt werden; geänderte erscheinen mit dem Zusatz „geändert“ und lassen sich über **Werkseinstellungen wiederherstellen** zurücksetzen. Dazu gibt es zwei **spezielle Profile** („Bilddatei erkennen“ und „PDF-Datei“), die beim Öffnen solcher Dateien benutzt werden; von ihnen lassen sich nur die Verarbeitungseinstellungen ändern.
+Standard-Profile können geändert, aber nicht gelöscht oder umbenannt werden; geänderte erscheinen mit dem Zusatz „geändert“ und lassen sich über **Werkseinstellungen wiederherstellen** zurücksetzen.
 
 ### Profil-Einstellungen (Liste)
 
@@ -144,7 +169,7 @@ Die Liste zeigt alle Profile, das aktive mit „aktiv“. Schaltflächen: **Bear
 
 ### Registerkarte „Verarbeitung“
 
-- **Erkennung**: Texterkennung (Tesseract), lokale KI oder nur Bild.
+- **Erkennung**: Texterkennung (Tesseract), lokale KI, nur Bild oder „Keine, Kopie drucken“.
 - **Standard-Erkennungssprachen verwenden** oder eigene erste und zweite Sprache (Deutsch, Englisch, Französisch, Spanisch, Italienisch, Niederländisch, Türkisch, Russisch, Polnisch, Portugiesisch). Fehlende Sprachpakete werden vor dem Scan zum Download angeboten. Für Deutsch lädt das Programm das ausführlichere Sprachpaket (etwa 15 MB), das auch schlechte Vorlagen (niedrige Auflösung, stark komprimierte Bilder) genauer liest; ein älteres kleines Deutsch-Paket wird beim Start automatisch ersetzt.
 - **Gescanntes Bild zur Seite speichern (Originalansicht)** (nötig für „Neu erkennen“ und die Originalansicht).
 - **Ansagen, wie die Seite im Scanner lag** (in allen Profilen standardmäßig an; gedreht wird die Seite immer, die Einstellung bestimmt nur die Ansage), **Kleine Flecken entfernen (Entsprenkeln)** (für verschmutzte oder oft kopierte Vorlagen), **Leere Seiten verwerfen**.
@@ -155,6 +180,16 @@ Die Liste zeigt alle Profile, das aktive mit „aktiv“. Schaltflächen: **Bear
 - **Spaltenerkennung**: Spalten erkennen (Zeitungen) oder Spalten ignorieren (Rechnungen, Briefe über die ganze Breite).
 - **Doppelseite in zwei Seiten teilen**.
 - **Nach dem Erkennen**: zur neuen Seite springen oder an der aktuellen Lesestelle bleiben.
+
+### Registerkarte „Kopie“
+
+Die Felder gelten nur, wenn bei „Erkennung“ der Eintrag „Keine, Kopie drucken“ gewählt ist; sonst sind sie gesperrt. Dafür sind dann Erfassungsmodus und Scanquelle gesperrt.
+
+- **Anzahl der Kopien**: 1 bis 20.
+- **Drucker**: Standarddrucker von Windows oder ein fester Drucker.
+- **Kopie aufrecht drehen, wenn das Blatt verkehrt herum liegt**: Das Programm erkennt die Lage am Text. Das dauert etwas länger; ohne diese Einstellung wird schneller kopiert.
+
+Ob in Farbe oder Graustufen kopiert wird, bestimmt der **Farbmodus** auf der Registerkarte „Erfassen“.
 
 ## 6. Mehrseitenerfassung
 
@@ -175,9 +210,21 @@ Mehrere Dokumente können gleichzeitig geöffnet sein; **Strg+F6** schaltet zum 
 - Strg+S, Speichern
 - Menü Datei, Speichern unter
 - Strg+Umschalt+S, Seiten speichern (aktuelle Seite oder Bereich wie `2-6` oder `2,3,4`)
-- Strg+P, Drucken (Text über den Windows-Druckdialog)
+- Strg+P, Drucken (Text oder gescanntes Bild, siehe „Drucken“ weiter unten)
 - Menü Datei, Dokumenteigenschaften
 - Menü Datei, Zuletzt geöffnet (die letzten fünf .tsx-Dateien)
+
+**Drucken**
+
+Strg+P öffnet den Dialog „Drucken“ mit drei Feldern:
+
+- **Was drucken**: Text oder Bild (das gescannte Original). Vorgewählt ist, was Sie gerade ansehen: in der Textansicht der Text, in der Originalansicht das Bild.
+- **Umfang**: ganzes Dokument oder aktuelle Seite.
+- **Schriftgröße (nur Text)**: 12 bis 36 Punkt. Ab 18 Punkt ist es Großdruck mit schmaleren Rändern; Wörter, die nicht in eine Zeile passen, werden getrennt. Das Programm merkt sich die Größe.
+
+Nach „Weiter“ folgt der Windows-Druckdialog mit der Wahl des Druckers. Bilder werden in Originalgröße gedruckt, jedes auf ein eigenes Blatt; was nicht aufs Blatt passt, wird verkleinert. Ist die Originalgröße nicht bekannt, etwa bei Fotos oder älteren tsx-Dateien, füllt das Bild das Blatt. Haben einzelne Seiten kein Bild, nennt das Programm sie vorher.
+
+Wie Sie ein Blatt direkt kopieren, steht in Abschnitt 5 unter „Kopie drucken“.
 
 **Dateiformate**
 
@@ -187,12 +234,12 @@ Mehrere Dokumente können gleichzeitig geöffnet sein; **Strg+F6** schaltet zum 
   - **Durchsuchbares PDF (.pdf)**: Jede Seite zeigt das Originalbild, wie es gescannt wurde; darunter liegt unsichtbar der erkannte Text an der richtigen Stelle. Empfänger sehen das Schreiben im Original und können darin suchen, Text markieren und kopieren; ein Screenreader liest den Text vor. Die Textschicht erzeugt Tesseract OCR beim Speichern neu aus dem Originalbild (etwa zwei Sekunden je Seite). **Wichtig:** Ihre Korrekturen am Text und der Text aus „Erfassen mit KI“ stehen deshalb nicht in diesem PDF; wenn es auf den korrigierten Text ankommt, geben Sie das Word-Dokument weiter. Seiten ohne Originalbild werden als reine Textseiten mit Ihrem Text gesetzt. Esc bricht das Erstellen ab.
   - **Textdatei (.txt), RTF-Datei (.rtf), HTML-Datei (.html)**: nur der Text, ohne Bilder und Lesezeichen.
   - **PDF nur mit Originalbildern, ohne Text (.pdf)**: nur die Bilder der Seiten; nicht durchsuchbar und für Screenreader nicht lesbar. Nur möglich, wenn Originalbilder vorhanden sind.
-- **Öffnen**: .tsx, .txt, .rtf, .pdf und Bilddateien (.png, .jpg, .bmp, .tif, .gif, .pcx). PDFs mit Textebene werden direkt übernommen, reine Bild-PDFs und Bilder werden per Texterkennung erkannt (mit den speziellen Profilen).
+- **Öffnen**: .tsx, .txt, .rtf, .pdf und Bilddateien (.png, .jpg, .bmp, .tif, .gif, .pcx). PDFs mit Textebene werden direkt übernommen, reine Bild-PDFs und Bilder werden per Texterkennung erkannt (mit festen Einstellungen und den Standard-Erkennungssprachen, unabhängig vom aktiven Profil).
 - **Aus dem Explorer öffnen**: Ist totalScanX für tsx-Dateien eingetragen (Einstellungen > Allgemeine Einstellungen > Registerkarte Allgemein, „tsx-Dateien mit totalScanX öffnen“), öffnet Eingabe oder Doppelklick auf eine tsx-Datei im Explorer sie in totalScanX. Läuft totalScanX schon, öffnet das laufende Programm die Datei und kommt nach vorn.
 
 Beim Schließen eines Dokuments oder Beenden des Programms fragt totalScanX bei ungespeicherten Änderungen: **Speichern**, **Nicht speichern** oder **Abbrechen**. Das gilt auch vor einem Update.
 
-Standardordner für Dateidialoge: Einstellungen > Allgemeine Einstellungen > Ordner für Ihre Dokumente (Voreinstellung: Dokumente\totalScanX).
+totalScanX merkt sich den Ordner, den Sie zuletzt beim Öffnen oder Speichern gewählt haben, auch nach einem Neustart. Der nächste Dateidialog beginnt dort. „Speichern unter“ beginnt bei einem schon gespeicherten Dokument in dessen eigenem Ordner. Beim ersten Mal, oder wenn der gemerkte Ordner gerade nicht erreichbar ist (zum Beispiel ein abgezogener USB-Stick), gilt der Standardordner: Einstellungen > Allgemeine Einstellungen > Ordner für Ihre Dokumente (Voreinstellung: Dokumente\totalScanX). Wenn Sie diesen Standardordner ändern, beginnen die Dateidialoge wieder dort. Die Suche in allen Dokumenten (F7) durchsucht immer den Standardordner.
 
 ### Vorschlag für den Dateinamen
 
@@ -395,7 +442,7 @@ Bitte schicken Sie bei Problemen diese Datei mit.
 - Strg+O, Öffnen
 - Strg+S, Speichern
 - Strg+Umschalt+S, Seiten speichern
-- Strg+P, Drucken
+- Strg+P, Drucken (Text oder Bild)
 - Strg+F4, Dokument schließen
 - Strg+F6, Dokument umschalten
 - Alt+F4, Beenden
@@ -423,11 +470,7 @@ Bitte schicken Sie bei Problemen diese Datei mit.
 - Strg+Minus, Zoom kleiner
 - Strg+Umschalt+W, auf Seitenbreite zoomen
 
-## 17. Was totalScanX (noch) nicht kann
-
-Nicht enthalten: Sprachausgabe und „Alles lesen“ (dafür ist der Screenreader da), Hervorhebungen, Kommentare, Wörterbuch, Rechtschreibprüfung, Thesaurus, Punktschrift-Export, Kamera-Unterstützung, Anzeigeeinstellungen für Sehbehinderte (Farben, Schrift), Wahl einer Erkennungsstrategie (schnell/genau), Erfassen aus Word, Erfassen im Hintergrund per Tastenkombination. Das Erfassen und Erkennen läuft mit Fortschrittsdialog und nicht im Hintergrund; währenddessen kann nicht im Dokument gearbeitet werden. Duplex-Scan und Papiereinzug werden nicht gesondert angesteuert.
-
-## 18. Fehlersuche
+## 17. Fehlersuche
 
 - „Kein Scanner gefunden“: Kabel, Einschalten, Transportsicherung entriegeln, Treiber, andere Scanprogramme schließen; dann „Erneut suchen“.
 - „Der Scannerkopf ist gesperrt“: Mechanische Transportsicherung am Scanner entriegeln, Scanner aus- und einschalten.
@@ -447,6 +490,10 @@ Nicht enthalten: Sprachausgabe und „Alles lesen“ (dafür ist der Screenreade
 
 ## Änderungsverlauf
 
+- 2026.12.06: totalScanX merkt sich den Ordner, den Sie zuletzt beim Öffnen oder Speichern gewählt haben, und beginnt beim nächsten Mal dort.
+- 2026.12.06: Drucken mit Strg+P: Sie wählen jetzt, ob der Text oder das gescannte Bild gedruckt wird (vorgewählt nach der aktuellen Ansicht) und ob das ganze Dokument oder nur die aktuelle Seite. Text lässt sich als Großdruck mit bis zu 36 Punkt drucken.
+- 2026.12.06: Neues Standard-Profil „Kopie drucken“: scannt eine Seite und druckt sie sofort wie ein Kopierer. Einstellbar sind Anzahl, Drucker, Farbe und das Aufrechtdrehen.
+- 2026.12.06: Die beiden Spezial-Profile „Bilddatei erkennen“ und „PDF-Datei“ gibt es nicht mehr. Die Profil-Einstellungen zeigen jetzt dieselben Profile wie das Menü Erfassen > Profil. Bild- und PDF-Dateien lassen sich weiter wie gewohnt öffnen; dafür gelten feste Einstellungen und die Standard-Erkennungssprachen. Frühere eigene Änderungen an den beiden Profilen wirken nicht mehr.
 - 2026.12.03: Die Geräteauswahl bietet nur noch Scanner an, die gerade erreichbar sind. Bisher erschien ein TWAIN-Scanner auch dann, wenn er ausgeschaltet oder nicht angeschlossen war, weil sein Treiber installiert bleibt.
 - 2026.12.03: „Ansagen, wie die Seite im Scanner lag“ ist jetzt in allen Profilen eingeschaltet, auch in schon gespeicherten Profilen (einmalig beim ersten Start dieser Version). Wer die Ansage nicht möchte, schaltet sie im jeweiligen Profil wieder aus; das bleibt dann so.
 - 2026.12.03: Beim Scannen über TWAIN erscheint kein Fenster des Scannertreibers mehr. totalScanX bittet den Treiber, keine Fortschrittsanzeige zu zeigen, und blendet ein Fenster, das trotzdem erscheint, selbst aus. Meldungen des Treibers, etwa bei einem Papierstau, bleiben sichtbar.
