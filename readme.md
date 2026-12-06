@@ -1,6 +1,6 @@
 # totalScanX – Handbuch
 
-Version 2026.12.06 · Copyright © Rainer Brell
+Version 2026.12.06.1 · Copyright © Rainer Brell
 
 **Papier auflegen, Leertaste drücken, lesen.** So einfach kommt Gedrucktes mit totalScanX zu Ihnen: der Brief vom Amt, die Rechnung, das Lieblingsrezept oder ein ganzes Buch. totalScanX ist für blinde und sehbehinderte Menschen gemacht und lässt sich vollständig mit der Tastatur bedienen. Liegt das Blatt auf dem Kopf, dreht das Programm es von selbst richtig herum.
 
@@ -148,7 +148,7 @@ Ein Profil ist eine Sammlung von Einstellungen zum **Erfassen** und **Verarbeite
 - **Mehrseiten - Automatisch**: Wartet zwischen den Seiten die eingestellte Zeit (0 bis 25 Sekunden) und erfasst von selbst weiter. Esc oder die Schaltfläche „Anhalten“ öffnet den Mehrseiten-Dialog.
 - **Gedicht und Rezept**: Behält die Zeilenumbrüche des Originals bei.
 - **Einzug - Stapel scannen**: Scannt alle Blätter, die im Einzug liegen, in einem Durchgang und fügt sie als Seiten an; der Cursor bleibt an der Lesestelle. Nur für Scanner mit Einzug.
-- **Kopie drucken**: Arbeitet wie ein Kopierer: scannt eine Seite vom Vorlagenglas und druckt sie sofort, ohne Texterkennung und ohne Dialog. Das Programm sagt den Drucker an. Das Dokument bleibt unverändert. Eine leere Seite wird gemeldet und nicht gedruckt; so merken Sie, wenn das Blatt falsch herum liegt. Die Kopie hat Originalgröße; wie bei jedem Kopierer fehlt ein schmaler Rand. Nur wenn die Scanfläche deutlich größer als das Papier ist, wird verkleinert. Tipp: Legen Sie das Profil auf die Kopiertaste Ihres Scanners (Abschnitt 11). Ist in Windows ein PDF-Drucker als Standard eingestellt, wählen Sie im Profil auf der Registerkarte „Kopie“ Ihren Papierdrucker.
+- **Kopie drucken**: Arbeitet wie ein Kopierer: scannt eine Seite vom Vorlagenglas und druckt sie sofort, ohne Texterkennung und ohne Dialog. Das Programm sagt den Drucker an. Das Dokument bleibt unverändert. Eine leere Seite wird gemeldet und nicht gedruckt; so merken Sie, wenn das Blatt falsch herum liegt. Die Kopie hat Originalgröße; wie bei jedem Kopierer fehlt ein schmaler Rand. Nur wenn die Scanfläche deutlich größer als das Papier ist, wird verkleinert. Tipp: Legen Sie das Profil auf die Kopiertaste Ihres Scanners (Abschnitt 11). Gedruckt wird auf dem Standarddrucker von Windows. Ist dort ein PDF-Drucker eingestellt, nimmt totalScanX von selbst Ihren Papierdrucker; bei mehreren fragt es einmal und merkt sich die Wahl. Ist der Drucker ausgeschaltet, sagt das Programm es vor dem Scan.
 
 Standard-Profile können geändert, aber nicht gelöscht oder umbenannt werden; geänderte erscheinen mit dem Zusatz „geändert“ und lassen sich über **Werkseinstellungen wiederherstellen** zurücksetzen.
 
@@ -186,7 +186,7 @@ Die Liste zeigt alle Profile, das aktive mit „aktiv“. Schaltflächen: **Bear
 Die Felder gelten nur, wenn bei „Erkennung“ der Eintrag „Keine, Kopie drucken“ gewählt ist; sonst sind sie gesperrt. Dafür sind dann Erfassungsmodus und Scanquelle gesperrt.
 
 - **Anzahl der Kopien**: 1 bis 20.
-- **Drucker**: Standarddrucker von Windows oder ein fester Drucker.
+- **Drucker**: **Automatisch** (Standarddrucker von Windows, aber kein PDF-Drucker) oder ein fester Drucker.
 - **Kopie aufrecht drehen, wenn das Blatt verkehrt herum liegt**: Das Programm erkennt die Lage am Text. Das dauert etwas länger; ohne diese Einstellung wird schneller kopiert.
 
 Ob in Farbe oder Graustufen kopiert wird, bestimmt der **Farbmodus** auf der Registerkarte „Erfassen“.
@@ -490,6 +490,8 @@ Bitte schicken Sie bei Problemen diese Datei mit.
 
 ## Änderungsverlauf
 
+- 2026.12.06.1: „Kopie drucken“ druckt jetzt immer auf Papier. Bisher erschien ein Speichern-Dialog, wenn in Windows ein PDF-Drucker als Standard eingestellt war. Ist der Drucker ausgeschaltet, meldet das Programm das vor dem Scan.
+- 2026.12.06.1: Das Drucken des gescannten Bildes mit Strg+P funktioniert wieder. Bisher erschien statt des Druckdialogs die Meldung „Es ist ein unerwarteter Fehler aufgetreten“.
 - 2026.12.06: totalScanX merkt sich den Ordner, den Sie zuletzt beim Öffnen oder Speichern gewählt haben, und beginnt beim nächsten Mal dort.
 - 2026.12.06: Drucken mit Strg+P: Sie wählen jetzt, ob der Text oder das gescannte Bild gedruckt wird (vorgewählt nach der aktuellen Ansicht) und ob das ganze Dokument oder nur die aktuelle Seite. Text lässt sich als Großdruck mit bis zu 36 Punkt drucken.
 - 2026.12.06: Neues Standard-Profil „Kopie drucken“: scannt eine Seite und druckt sie sofort wie ein Kopierer. Einstellbar sind Anzahl, Drucker, Farbe und das Aufrechtdrehen.
