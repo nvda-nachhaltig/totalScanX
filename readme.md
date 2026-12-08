@@ -1,6 +1,6 @@
 # totalScanX – Handbuch
 
-Version 2026.12.06.1 · Copyright © Rainer Brell
+Version 2026.12.08 · Copyright © Rainer Brell
 
 **Papier auflegen, Leertaste drücken, lesen.** So einfach kommt Gedrucktes mit totalScanX zu Ihnen: der Brief vom Amt, die Rechnung, das Lieblingsrezept oder ein ganzes Buch. totalScanX ist für blinde und sehbehinderte Menschen gemacht und lässt sich vollständig mit der Tastatur bedienen. Liegt das Blatt auf dem Kopf, dreht das Programm es von selbst richtig herum.
 
@@ -164,7 +164,7 @@ Die Liste zeigt alle Profile, das aktive mit „aktiv“. Schaltflächen: **Bear
 - **Scanquelle**: **Vorlagenglas**, **Einzug: alle eingelegten Blätter** oder **Automatisch** (Einzug, wenn dort Papier liegt, sonst Vorlagenglas). Aus dem Einzug werden alle Blätter in einem Durchgang gescannt, jedes wird zu einer eigenen Seite. Leere Blätter werden übersprungen, die Ansage nennt ihre Zahl. Die Seitenlänge ist dabei A4. Esc bricht zwischen zwei Blättern ab. Hat der Scanner keinen Einzug oder liegt kein Papier darin, sagt eine Meldung das.
 - **Beidseitig scannen**: Nur beim Einzug. Vorder- und Rückseite jedes Blatts werden nacheinander als Seiten eingefügt, leere Rückseiten übersprungen.
 - **Ganze Auflagefläche scannen** oder **Nur den oberen Teil scannen** (nur Vorlagenglas) (10 bis 90 Prozent von oben; das Feld ist gesperrt, solange die ganze Auflagefläche gescannt wird).
-- **Namen des Profils ansagen, wenn der Scan beginnt** (so hören Sie, mit welchem Profil erfasst wird), **Signalton beim Start und Arbeitston während der Erfassung**, **Signalton, wenn der Scan fertig ist**, **Erfassten Text von NVDA vorlesen lassen** (nach der Meldung liest NVDA den Text; braucht die direkten NVDA-Ansagen; bei „Erfassen und lesen“ standardmäßig an).
+- **Namen des Profils ansagen, wenn der Scan beginnt** (so hören Sie, mit welchem Profil erfasst wird), **Signalton beim Start und Arbeitston während der Erfassung**, **Signalton, wenn der Scan fertig ist**, **Erfassten Text von NVDA vorlesen lassen** (nach der Meldung liest NVDA den Text, und Cursor und Braillezeile gehen mit; braucht die direkten NVDA-Ansagen, für das Mitgehen NVDA 2024.1 oder neuer; bei „Erfassen und lesen“ standardmäßig an).
 - **Neue Seite einfügen**: am Ende des Dokuments anhängen, nach der aktuellen Seite, vor der aktuellen Seite oder die aktuelle Seite ersetzen.
 
 ### Registerkarte „Verarbeitung“
@@ -490,6 +490,10 @@ Bitte schicken Sie bei Problemen diese Datei mit.
 
 ## Änderungsverlauf
 
+- 2026.12.08: totalScanX bleibt beim Scannen und während der Texterkennung im Vordergrund. Bisher wechselte Windows manchmal von selbst zu einem anderen Programm, etwa zum Explorer. Der Screenreader las dann dieses vor, und die Meldung „1 Seite erfasst“ und das Vorlesen der Seite wurden abgeschnitten. Wechseln Sie selbst in ein anderes Programm, bleibt es dabei.
+- 2026.12.08: Startet eine Scannertaste totalScanX, kommt zuerst das Programmfenster nach vorn, dann beginnt der Scan. So ist die Ansage des Profils vollständig zu hören.
+- 2026.12.08: Die Braillezeile zeigt nach dem Erfassen die erste Zeile der neuen Seite. Bisher blieb sie mit NVDA manchmal leer oder zeigte noch die alte Zeile.
+- 2026.12.08: Lässt ein Profil den erfassten Text von NVDA vorlesen, geht die Braillezeile jetzt mit, auch in langen Absätzen und über mehrere Seiten. Halten Sie das Vorlesen an, steht der Cursor an der zuletzt gesprochenen Stelle. Bewegen Sie den Cursor selbst, bleibt er, wo Sie ihn hingesetzt haben. Bisher blieb die Braillezeile beim Vorlesen auf der ersten Zeile stehen.
 - 2026.12.06.1: „Kopie drucken“ druckt jetzt immer auf Papier. Bisher erschien ein Speichern-Dialog, wenn in Windows ein PDF-Drucker als Standard eingestellt war. Ist der Drucker ausgeschaltet, meldet das Programm das vor dem Scan.
 - 2026.12.06.1: Das Drucken des gescannten Bildes mit Strg+P funktioniert wieder. Bisher erschien statt des Druckdialogs die Meldung „Es ist ein unerwarteter Fehler aufgetreten“.
 - 2026.12.06: totalScanX merkt sich den Ordner, den Sie zuletzt beim Öffnen oder Speichern gewählt haben, und beginnt beim nächsten Mal dort.
