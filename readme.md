@@ -1,6 +1,6 @@
 # totalScanX – Handbuch
 
-Version 2026.12.12 · Copyright © Rainer Brell
+Version 2026.12.12.1 · Copyright © Rainer Brell
 
 **Papier auflegen, Leertaste drücken, lesen.** So einfach kommt Gedrucktes mit totalScanX zu Ihnen: der Brief vom Amt, die Rechnung, das Lieblingsrezept oder ein ganzes Buch. totalScanX ist für blinde und sehbehinderte Menschen gemacht und lässt sich vollständig mit der Tastatur bedienen. Liegt das Blatt auf dem Kopf, dreht das Programm es von selbst richtig herum.
 
@@ -42,6 +42,7 @@ Mit den Links springen Sie direkt zum Kapitel. Im Handbuch (F1) bewegt sich der 
 - [3. Das Hauptfenster](#3-das-hauptfenster)
   - [Nur-Lese- und Bearbeitungsmodus](#nur-lese--und-bearbeitungsmodus)
 - [4. Seiten erfassen](#4-seiten-erfassen)
+  - [Windows-Texterkennung](#windows-texterkennung)
   - [Handschrift lesen](#handschrift-lesen)
   - [Qualitätsmeldung bei unsicherer Erkennung](#qualitätsmeldung-bei-unsicherer-erkennung)
   - [Neu erkennen](#neu-erkennen)
@@ -126,6 +127,16 @@ Ist die gescannte Seite leer (zum Beispiel weil nichts aufliegt, auch bei offene
 
 Tipp: Kleine Bücher quer auflegen und „Doppelseite in zwei Seiten teilen“ einschalten; dann werden beide Seiten getrennt abgelegt.
 
+### Windows-Texterkennung
+
+Statt mit Tesseract kann totalScanX Text auch mit der Texterkennung erkennen, die in Windows 10 und 11 eingebaut ist. Sie ist sehr schnell (eine Seite in weniger als einer Sekunde) und lässt sich von Kritzeleien und Handschrift weniger zu Zeichensalat verleiten; Handschrift selbst liest sie aber ebenso wenig wie Tesseract. Dafür gibt es das Profil **Erfassen mit Windows-Texterkennung**. In jedem eigenen Profil lässt sie sich auf der Registerkarte „Verarbeitung“ unter „Erkennung“ wählen, und für geöffnete Bilder und PDF-Dateien unter Einstellungen > Allgemeine Einstellungen.
+
+Gut zu wissen:
+- Sie liest die Sprachen, für die Windows die Texterkennung installiert hat. Sie kommt mit dem Sprachpaket der jeweiligen Sprache; für Deutsch und Englisch ist sie meist schon da. Fehlt eine Sprache, sagt totalScanX vor dem Scan, wo man sie in Windows hinzufügt (Einstellungen > Zeit und Sprache > Sprache und Region, bei der Sprache „Sprachoptionen“, dort „Optische Zeichenerkennung“).
+- Gelesen wird mit der ersten Erkennungssprache, die Windows kennt; eine zweite Sprache wird nicht zusätzlich geprüft.
+- Wie sicher ein Wort erkannt wurde, meldet die Windows-Texterkennung nicht. Die Qualitätsmeldung bei unsicherer Erkennung und das Kennzeichnen unsicherer Wörter gibt es deshalb nur mit Tesseract. Die Reihenfolge von Spalten legt Windows selbst fest.
+- Die Lage der Seite (gedreht oder auf dem Kopf) erkennt weiterhin Tesseract; auch das durchsuchbare PDF erzeugt weiterhin Tesseract.
+
 ### Handschrift lesen
 
 Die normale Texterkennung (Tesseract) ist für gedruckten Text gemacht; bei Handschrift liefert sie meist nur Buchstabensalat. Die lokale KI erkennt dagegen auch Handgeschriebenes, zum Beispiel Grußkarten, Notizen, Einkaufszettel oder handschriftliche Ergänzungen in einem Formular.
@@ -151,6 +162,7 @@ Ein Profil ist eine Sammlung von Einstellungen zum **Erfassen** und **Verarbeite
 
 - **Erfassen und lesen**: Eine Seite erfassen, erkennen, ans Dokumentende anhängen, Cursor auf die neue Seite. Voreinstellung.
 - **Erfassen mit KI**: Wie oben, aber die Erkennung übernimmt die lokale KI statt Tesseract. Damit lässt sich auch Handschrift lesen (siehe Abschnitt 4, Handschrift lesen).
+- **Erfassen mit Windows-Texterkennung**: Wie „Erfassen und lesen“, aber die Erkennung übernimmt die in Windows eingebaute Texterkennung statt Tesseract (siehe Abschnitt 4, Windows-Texterkennung).
 - **Erfassen im Hintergrund**: Neue Seite wird angehängt, der Cursor bleibt an der aktuellen Lesestelle.
 - **Nur Bild erfassen**: Scannt nur und speichert eine Bilddatei (TIFF, PNG, JPEG, BMP oder PDF), ohne Erkennung.
 - **Postsortierungsvorschau**: Erfasst nur die oberen 30 Prozent, ohne Spaltenerkennung, ersetzt die aktuelle Seite. Gedacht für Briefumschläge.
@@ -179,7 +191,7 @@ Die Liste zeigt alle Profile, das aktive mit „aktiv“. Schaltflächen: **Bear
 
 ### Registerkarte „Verarbeitung“
 
-- **Erkennung**: Texterkennung (Tesseract), lokale KI, nur Bild oder „Keine, Kopie drucken“.
+- **Erkennung**: Texterkennung (Tesseract), Windows-Texterkennung, lokale KI, nur Bild oder „Keine, Kopie drucken“. Bei der Windows-Texterkennung sind „Unsicher erkannte Wörter durch ein Zeichen ersetzen“, die Einstellung für unsichere Seiten und die Spaltenerkennung gesperrt, weil sie nur mit Tesseract wirken.
 - **Standard-Erkennungssprachen verwenden** oder eigene erste und zweite Sprache (Deutsch, Englisch, Französisch, Spanisch, Italienisch, Niederländisch, Türkisch, Russisch, Polnisch, Portugiesisch). Fehlende Sprachpakete werden vor dem Scan zum Download angeboten. Für Deutsch lädt das Programm das ausführlichere Sprachpaket (etwa 15 MB), das auch schlechte Vorlagen (niedrige Auflösung, stark komprimierte Bilder) genauer liest; ein älteres kleines Deutsch-Paket wird beim Start automatisch ersetzt.
 - **Gescanntes Bild zur Seite speichern (Originalansicht)** (nötig für „Neu erkennen“ und die Originalansicht).
 - **Ansagen, wie die Seite im Scanner lag** (in allen Profilen standardmäßig an; gedreht wird die Seite immer, die Einstellung bestimmt nur die Ansage), **Kleine Flecken entfernen (Entsprenkeln)** (für verschmutzte oder oft kopierte Vorlagen), **Leere Seiten verwerfen**.
@@ -244,7 +256,7 @@ Wie Sie ein Blatt direkt kopieren, steht in Abschnitt 5 unter „Kopie drucken�
   - **Durchsuchbares PDF (.pdf)**: Jede Seite zeigt das Originalbild, wie es gescannt wurde; darunter liegt unsichtbar der erkannte Text an der richtigen Stelle. Empfänger sehen das Schreiben im Original und können darin suchen, Text markieren und kopieren; ein Screenreader liest den Text vor. Die Textschicht erzeugt Tesseract OCR beim Speichern neu aus dem Originalbild (etwa zwei Sekunden je Seite). **Wichtig:** Ihre Korrekturen am Text und der Text aus „Erfassen mit KI“ stehen deshalb nicht in diesem PDF; wenn es auf den korrigierten Text ankommt, geben Sie das Word-Dokument weiter. Seiten ohne Originalbild werden als reine Textseiten mit Ihrem Text gesetzt. Esc bricht das Erstellen ab.
   - **Textdatei (.txt), RTF-Datei (.rtf), HTML-Datei (.html)**: nur der Text, ohne Bilder und Lesezeichen.
   - **PDF nur mit Originalbildern, ohne Text (.pdf)**: nur die Bilder der Seiten; nicht durchsuchbar und für Screenreader nicht lesbar. Nur möglich, wenn Originalbilder vorhanden sind.
-- **Öffnen**: .tsx, .txt, .rtf, .pdf und Bilddateien (.png, .jpg, .bmp, .tif, .gif, .pcx). PDFs mit Textebene werden direkt übernommen, reine Bild-PDFs und Bilder werden per Texterkennung erkannt (mit festen Einstellungen und den Standard-Erkennungssprachen, unabhängig vom aktiven Profil).
+- **Öffnen**: .tsx, .txt, .rtf, .pdf und Bilddateien (.png, .jpg, .bmp, .tif, .gif, .pcx). PDFs mit Textebene werden direkt übernommen, reine Bild-PDFs und Bilder werden per Texterkennung erkannt (mit festen Einstellungen und den Standard-Erkennungssprachen, unabhängig vom aktiven Profil; ob mit Tesseract oder der Windows-Texterkennung, legen Sie unter Einstellungen > Allgemeine Einstellungen fest).
 - **Aus dem Explorer öffnen**: Ist totalScanX für tsx-Dateien eingetragen (Einstellungen > Allgemeine Einstellungen > Registerkarte Allgemein, „tsx-Dateien mit totalScanX öffnen“), öffnet Eingabe oder Doppelklick auf eine tsx-Datei im Explorer sie in totalScanX. Läuft totalScanX schon, öffnet das laufende Programm die Datei und kommt nach vorn.
 
 Beim Schließen eines Dokuments oder Beenden des Programms fragt totalScanX bei ungespeicherten Änderungen: **Speichern**, **Nicht speichern** oder **Abbrechen**. Das gilt auch vor einem Update. Nach **Speichern** meldet totalScanX „Gespeichert und geschlossen:“ beziehungsweise beim Beenden „Gespeichert: … totalScanX wird beendet.“ Beim Beenden bleibt das Fenster dafür etwa zwei Sekunden stehen.
@@ -368,7 +380,7 @@ Scannertasten: Bei WIA-Scannern liest das Programm aus dem Treiber, welche Taste
 ## 12. Einstellungen
 
 - **Allgemeine Einstellungen** (vier Registerkarten, Strg+Tab wechselt):
-  - **Allgemein**: Ordner für Ihre Dokumente, Start im Bearbeitungsmodus, automatische Updates, Protokolldatei, Ansagen über NVDA, erste und zweite Erkennungssprache.
+  - **Allgemein**: Ordner für Ihre Dokumente, Start im Bearbeitungsmodus, automatische Updates, Protokolldatei, Ansagen über NVDA, erste und zweite Erkennungssprache, Texterkennung beim Öffnen von Bildern und PDF-Dateien (Tesseract oder Windows-Texterkennung).
   - **KI-Anweisungen**: die Anweisungen, die „Mit KI bearbeiten“ (F2) an die lokale KI gibt. Wählen Sie unter **Aufgabe** einen Eintrag und ändern Sie die **Anweisung an die KI**; mit **Auf Standard zurücksetzen** kehrt der Eintrag zum ursprünglichen Wortlaut zurück. Bei „Frage zum Text beantworten“ und „Eigene Anweisung“ steht `%s` für die Eingabe, die Sie im F2-Dialog machen; fehlt `%s`, wird die Eingabe hinten angehängt. Der letzte Eintrag ist eine **gespeicherte eigene Anweisung**: Sie geben ihr einen Namen (erscheint in der Aufgabenliste von F2) und schreiben die Anweisung selbst. Sie wirkt auf den gewählten Text (Seite oder Dokument). Ist sein Text leer, weist F2 darauf hin. Geändert wird erst nach OK.
   - **Scannertasten**: Für jede Taste, die Ihr Scanner meldet, wählen Sie ein Profil oder „(keine Belegung)“ (siehe Abschnitt 11). Meldet der Treiber keine Tasten, werden die üblichen Tastenereignisse trotzdem überwacht. Bei TWAIN-Scannern gibt es keine Tasten.
   - **Töne**: Hier stellen Sie ein, wie die Töne der Erfassung klingen: der **Startton** (die Erfassung beginnt), der **Arbeitston** (wiederholt sich während der Erfassung) und der **Fertigton** (der Scan ist fertig). Für jeden Ton gibt es die Tonhöhe in Hertz (100 bis 4000, höhere Zahl = höherer Ton), die Länge in Millisekunden (20 bis 1000) und eine Schaltfläche zum Anhören. Beim Arbeitston stellen Sie zusätzlich den **Abstand in Sekunden** ein (1 bis 30, Standard 3). „Alle Töne auf Standard zurücksetzen“ stellt die ursprünglichen Werte wieder her (Startton 600 Hertz, Arbeitston 450 Hertz, Fertigton 900 Hertz, je 70 Millisekunden, Abstand 3 Sekunden). Ob ein Ton überhaupt gespielt wird, bestimmt weiterhin das Profil.
@@ -489,6 +501,7 @@ Bitte schicken Sie bei Problemen diese Datei mit.
 - Scan schlägt gelegentlich fehl: Das Programm versucht es einmal erneut. Scanner kurz warten lassen; im Protokoll steht der Fehlertext.
 - Text ist Buchstabensalat: Meist falsch ausgerichtete Vorlage; das Programm dreht automatisch. Sonst Auflösung erhöhen oder „Ausrichtung der eingelegten Seite prüfen“ nutzen. Bei aufgeschlagenen Heften oder Büchern (zwei Seiten nebeneinander) „Doppelseite in zwei Seiten teilen“ einschalten oder mit dem Profil „Erfassen mit KI“ erfassen.
 - Fehlende Sprachdaten: Werden vor dem Scan zum Download angeboten (Internet nötig).
+- Die Erkennung einer Seite dauert ungewöhnlich lange: Nach 30 Sekunden erkennt totalScanX die Seite von selbst ohne Spalten. Esc bricht jederzeit sofort ab.
 - Handschrift wird nicht oder nur als Buchstabensalat erkannt: Die normale Texterkennung liest keine Handschrift. Die Seite mit dem Profil „Erfassen mit KI“ erfassen oder neu erkennen lassen (Abschnitt 4, Handschrift lesen).
 - KI antwortet nicht / nicht eingerichtet: Einstellungen > Lokale KI installieren wählen.
 - Die Scannertasten lösen auch nach „Bei Windows eintragen“ nichts aus: Manche allgemeinen Treiber, die Windows selbst einrichtet, geben Tastendrücke überhaupt nicht weiter. Abhilfe: den Treiber für genau dieses Scannermodell von der Internetseite des Herstellers installieren, totalScanX neu starten und die Tasten erneut eintragen.
@@ -503,6 +516,9 @@ Bitte schicken Sie bei Problemen diese Datei mit.
 
 ## Änderungsverlauf
 
+- 2026.12.12.1: Neu: Windows-Texterkennung als Alternative zu Tesseract und zur KI. Sie ist in Windows eingebaut und erkennt eine Seite in weniger als einer Sekunde. Dafür gibt es das Profil „Erfassen mit Windows-Texterkennung“; in eigenen Profilen ist sie unter Verarbeitung > Erkennung wählbar und für geöffnete Bilder und PDF-Dateien in den allgemeinen Einstellungen.
+- 2026.12.12.1: Bei manchen Seiten blieb die Texterkennung hängen: Es kam immer nur „Text wird erkannt“, Esc brach nicht ab, und totalScanX ließ sich nicht mehr beenden. Betroffen waren zum Beispiel Formulare, bei denen die Rückseite durchscheint. Ursache: Die Texterkennung bekam die Auflösung der Seite nicht mitgeteilt und musste sie schätzen. Jetzt wird die Auflösung immer mitgegeben; solche Seiten sind in wenigen Sekunden erkannt. Zusätzlich gilt ein Zeitlimit: Braucht die Erkennung mit Spalten länger als 30 Sekunden, erkennt totalScanX die Seite ohne Spalten. Esc und das Beenden des Programms beenden eine laufende Texterkennung jetzt sofort. Das gilt auch für das durchsuchbare PDF.
+- 2026.12.12.1: Manche Scanner wurden als bereit angeboten, obwohl sie nicht angeschlossen waren, zum Beispiel ein CanoScan LiDE 210 über TWAIN. Sein Treiber meldet „erreichbar“, auch ohne Scanner. totalScanX prüft jetzt zusätzlich, ob Windows den Scanner gerade als angeschlossen führt. Schlägt ein TWAIN-Scan trotzdem fehl, sagt die Meldung jetzt verständlich, dass der Scanner den Scan nicht ausgeführt hat, und fragt, ob er eingeschaltet und angeschlossen ist.
 - 2026.12.12: totalScanX startet jetzt auch ohne Scanner. Die Suche nach Scannern läuft beim Start im Hintergrund, ohne Frage und ohne Wartezeit. Der Scanner wird erst beim Scannen gebraucht: Ist er dann nicht bereit, sucht totalScanX neu, bietet bei Bedarf einen anderen Scanner an oder meldet „Kein Scanner gefunden“ mit „Erneut suchen“ und „Abbrechen“. Bisher ließ sich das Programm ohne Scanner nur beenden. Die Statusleiste zeigt „kein Scanner bereit“, die Frage nach den Scannertasten kommt beim ersten Scan. Nach dem Start meldet totalScanX einmal über Sprache und Braille „Scanner … ist bereit“ oder „Kein Scanner aktiv“.
 - 2026.12.12: Die Geräteauswahl zeigt einen abgezogenen Plustek OpticBook nicht mehr an. Sein TWAIN-Treiber meldet ohne angeschlossenen Scanner nicht „nicht erreichbar“, sondern einen Speicherfehler; totalScanX erkennt das jetzt und lässt den Scanner weg, bis er wieder angeschlossen ist.
 - 2026.12.11: Neu unter Hilfe: **Unterstützte Scanner** zeigt, mit welchen Scannern totalScanX erfolgreich gescannt hat, sortiert nach Hersteller. Mit „Meine Scanner hinzufügen“ nehmen Sie Scanner, mit denen Sie selbst erfolgreich gescannt haben, nach einer Rückfrage in diese Liste auf.
