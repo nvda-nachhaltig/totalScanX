@@ -1,6 +1,6 @@
 # totalScanX – Handbuch
 
-Version 2026.12.12.1 · Copyright © Rainer Brell
+Version 2026.12.12.2 · Copyright © Rainer Brell
 
 **Papier auflegen, Leertaste drücken, lesen.** So einfach kommt Gedrucktes mit totalScanX zu Ihnen: der Brief vom Amt, die Rechnung, das Lieblingsrezept oder ein ganzes Buch. totalScanX ist für blinde und sehbehinderte Menschen gemacht und lässt sich vollständig mit der Tastatur bedienen. Liegt das Blatt auf dem Kopf, dreht das Programm es von selbst richtig herum.
 
@@ -501,6 +501,8 @@ Bitte schicken Sie bei Problemen diese Datei mit.
 - Scan schlägt gelegentlich fehl: Das Programm versucht es einmal erneut. Scanner kurz warten lassen; im Protokoll steht der Fehlertext.
 - Text ist Buchstabensalat: Meist falsch ausgerichtete Vorlage; das Programm dreht automatisch. Sonst Auflösung erhöhen oder „Ausrichtung der eingelegten Seite prüfen“ nutzen. Bei aufgeschlagenen Heften oder Büchern (zwei Seiten nebeneinander) „Doppelseite in zwei Seiten teilen“ einschalten oder mit dem Profil „Erfassen mit KI“ erfassen.
 - Fehlende Sprachdaten: Werden vor dem Scan zum Download angeboten (Internet nötig).
+- „Der Scanner ist gerade belegt“: Ein anderes Programm oder ein zweiter Treiber desselben Scanners greift gerade darauf zu. totalScanX versucht es von selbst eine halbe Minute lang erneut. Kommt die Meldung trotzdem, andere Scanprogramme schließen, den Scanner aus- und wieder einschalten und erneut scannen.
+- Der Scan läuft endlos, es kommt nur „Scanne“: Esc drücken. Antwortet der Scannertreiber auch dann nicht, gibt totalScanX den Scan nach 45 Sekunden auf und sagt, dass der Treiber nicht mehr antwortet. totalScanX bleibt bedienbar und lässt sich normal beenden. Danach den Scanner aus- und wieder einschalten und totalScanX neu starten. Tritt das immer wieder mit derselben Anschlussart auf (zum Beispiel TWAIN), unter **Geräteauswahl** denselben Scanner mit der anderen Anschlussart (WIA) wählen.
 - Die Erkennung einer Seite dauert ungewöhnlich lange: Nach 30 Sekunden erkennt totalScanX die Seite von selbst ohne Spalten. Esc bricht jederzeit sofort ab.
 - Handschrift wird nicht oder nur als Buchstabensalat erkannt: Die normale Texterkennung liest keine Handschrift. Die Seite mit dem Profil „Erfassen mit KI“ erfassen oder neu erkennen lassen (Abschnitt 4, Handschrift lesen).
 - KI antwortet nicht / nicht eingerichtet: Einstellungen > Lokale KI installieren wählen.
@@ -516,6 +518,8 @@ Bitte schicken Sie bei Problemen diese Datei mit.
 
 ## Änderungsverlauf
 
+- 2026.12.12.2: Meldete ein Scanner über WIA „Das WIA-Gerät ist ausgelastet“, erschien nur „Es ist ein unerwarteter Fehler aufgetreten“. Jetzt wartet totalScanX bis zu einer halben Minute und versucht es erneut. Bleibt der Scanner belegt, sagt eine verständliche Meldung, was zu tun ist. Die Scannersuche öffnet die Treiber eines Scanners außerdem nicht mehr gleichzeitig, und sie wartet, bis ein laufender Zugriff auf den Scanner fertig ist.
+- 2026.12.12.2: Hing ein Scannertreiber beim Scannen (zum Beispiel ein Plustek OpticBook über TWAIN), half Esc nicht, und totalScanX ließ sich nur noch über den Task-Manager beenden. Jetzt gibt totalScanX den Scan 45 Sekunden nach Esc auf (ein normaler Scan ist bis dahin fertig), sagt, dass der Scannertreiber nicht mehr antwortet, und lässt sich normal beenden.
 - 2026.12.12.1: Neu: Windows-Texterkennung als Alternative zu Tesseract und zur KI. Sie ist in Windows eingebaut und erkennt eine Seite in weniger als einer Sekunde. Dafür gibt es das Profil „Erfassen mit Windows-Texterkennung“; in eigenen Profilen ist sie unter Verarbeitung > Erkennung wählbar und für geöffnete Bilder und PDF-Dateien in den allgemeinen Einstellungen.
 - 2026.12.12.1: Bei manchen Seiten blieb die Texterkennung hängen: Es kam immer nur „Text wird erkannt“, Esc brach nicht ab, und totalScanX ließ sich nicht mehr beenden. Betroffen waren zum Beispiel Formulare, bei denen die Rückseite durchscheint. Ursache: Die Texterkennung bekam die Auflösung der Seite nicht mitgeteilt und musste sie schätzen. Jetzt wird die Auflösung immer mitgegeben; solche Seiten sind in wenigen Sekunden erkannt. Zusätzlich gilt ein Zeitlimit: Braucht die Erkennung mit Spalten länger als 30 Sekunden, erkennt totalScanX die Seite ohne Spalten. Esc und das Beenden des Programms beenden eine laufende Texterkennung jetzt sofort. Das gilt auch für das durchsuchbare PDF.
 - 2026.12.12.1: Manche Scanner wurden als bereit angeboten, obwohl sie nicht angeschlossen waren, zum Beispiel ein CanoScan LiDE 210 über TWAIN. Sein Treiber meldet „erreichbar“, auch ohne Scanner. totalScanX prüft jetzt zusätzlich, ob Windows den Scanner gerade als angeschlossen führt. Schlägt ein TWAIN-Scan trotzdem fehl, sagt die Meldung jetzt verständlich, dass der Scanner den Scan nicht ausgeführt hat, und fragt, ob er eingeschaltet und angeschlossen ist.
