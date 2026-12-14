@@ -1,6 +1,6 @@
 # totalScanX – Handbuch
 
-Version 2026.12.13.1 · Copyright © Rainer Brell
+Version 2026.12.14 · Copyright © Rainer Brell
 
 **Papier auflegen, Leertaste drücken, lesen.** So einfach kommt Gedrucktes mit totalScanX zu Ihnen: der Brief vom Amt, die Rechnung, das Lieblingsrezept oder ein ganzes Buch. totalScanX ist für blinde und sehbehinderte Menschen gemacht und lässt sich vollständig mit der Tastatur bedienen. Liegt das Blatt auf dem Kopf, dreht das Programm es von selbst richtig herum.
 
@@ -404,7 +404,7 @@ Für „Erfassen mit KI“ lädt das Programm auf Wunsch eine lokale KI-Software
 - **Erste Schritte**: zeigt die kurze Einstiegshilfe mit Scanner, aktivem Profil und den wichtigsten Tasten, die nach dem ersten Start einmalig als Meldung „totalScanX ist bereit“ erscheint.
 - **Unterstützte Scanner**: zeigt eine Liste der Scanner, mit denen totalScanX bei Anwendern erfolgreich gescannt hat, sortiert nach Hersteller. Jede Zeile nennt Hersteller, Scanner und in Klammern die Anschlussart (WIA, TWAIN oder TWAIN 32 Bit), zum Beispiel „Canon \ CanoScan LiDE 400 (WIA)“. Mit dem Anfangsbuchstaben springen Sie zum Hersteller; Esc schließt. Die Liste wird bei jedem Öffnen aus dem Internet geladen. Ist der Server nicht erreichbar, sehen Sie die zuletzt geladene Liste mit ihrem Datum. Fehlt Ihr Scanner in der Liste, kann er trotzdem funktionieren.
   - **Meine Scanner hinzufügen**: totalScanX merkt sich ab Version 2026.12.11 auf Ihrem Computer jeden Scanner, mit dem ein Scan gelungen ist und der noch nicht in der Liste steht. Mit dieser Schaltfläche nehmen Sie ihn in die Liste auf. Vorher zeigt eine Rückfrage genau die Einträge, die hinzugefügt werden: Hersteller, Scanner und Anschlussart. Mit **Hinzufügen** werden sie übertragen und sind dann für alle Anwender sichtbar, mit **Abbrechen** oder Esc wird nichts hinzugefügt. Sobald der Server die Einträge bestätigt hat, löscht totalScanX sie auf Ihrem Computer. Klappt die Übertragung nicht, bleiben sie gemerkt, und Sie können es später erneut versuchen.
-- **Über**: Programmname, Versionsnummer und Copyright. Die Versionsnummer ist das Datum der letzten Änderung im Format JJJJ.MM.TT; erscheinen an einem Tag mehrere Versionen, bekommt die spätere eine Zusatzzahl, zum Beispiel 2026.11.25.1.
+- **Über**: Programmname, Versionsnummer und Copyright, dazu die Nutzungsbedingungen: totalScanX ist kostenlos und darf unverändert und unentgeltlich weitergegeben werden; für das Programm und die Scanergebnisse wird keine Haftung übernommen; es ist ein privates Projekt ohne Anspruch auf Hilfe oder Weiterentwicklung. Hilfe gibt es per E-Mail an totalScanX@nvda-nachhaltig.de. Der Text steht in einem schreibgeschützten Feld, das Sie mit den Pfeiltasten zeilenweise lesen. **E-Mail schreiben** öffnet Ihr E-Mail-Programm mit dieser Adresse; **Schließen** oder Esc schließt das Fenster. Die Versionsnummer ist das Datum der letzten Änderung im Format JJJJ.MM.TT; erscheinen an einem Tag mehrere Versionen, bekommt die spätere eine Zusatzzahl, zum Beispiel 2026.11.25.1.
 - **Nach Updates suchen**: prüft die Veröffentlichungen auf GitHub (https://github.com/nvda-nachhaltig/totalScanX/releases). Gibt es eine neuere Version, fragt das Programm, ob es sie herunterladen und installieren soll. Vorher werden ungespeicherte Dokumente abgefragt. Dann lädt es die neue Programmdatei (Esc bricht ab), beendet sich, ersetzt die Programmdatei und startet neu. Das dauert nach dem Beenden einige Sekunden. Die neue Version steht dort auch zum Herunterladen von Hand bereit: unter „Assets“ die Datei totalScanX.exe.
 
 ## 14. Protokolldatei
@@ -518,6 +518,7 @@ Bitte schicken Sie bei Problemen diese Datei mit.
 
 ## Änderungsverlauf
 
+- 2026.12.14: Hilfe > Über zeigt jetzt außer Version und Copyright auch die Nutzungsbedingungen (kostenlos, Weitergabe erlaubt), den Haftungsausschluss für Programm und Scanergebnisse, den Hinweis auf das private Projekt und die E-Mail-Adresse für Hilfe. Neu ist die Schaltfläche „E-Mail schreiben“.
 - 2026.12.13.1: Dauert ein Scan länger als eine Minute, sagt totalScanX jetzt „Der Scanner arbeitet seit … Sekunden. Vermutlich wärmt die Lampe noch auf, bitte warten. Esc bricht ab.“ Meist ist der Scanner dann nicht hängen geblieben, sondern wärmt nach dem Einschalten seine Lampe auf (beim Plustek OpticBook bis zu zwei Minuten).
 - 2026.12.13.1: Bei TWAIN gibt totalScanX einen Scan erst zweieinhalb Minuten nach Esc auf (bei WIA weiter nach 45 Sekunden), weil der Treiber die Lampe noch fertig aufwärmt.
 - 2026.12.13.1: Gleich nach dem Programmstart liest totalScanX die Angaben der Scanner fürs Protokoll. Ein Teil davon lief bisher nebenher und konnte mitten in einen gerade begonnenen Scan auf denselben Scanner zugreifen. Jetzt wartet ein Scan, bis diese Abfrage fertig ist (wenige Sekunden).
