@@ -1,6 +1,6 @@
 # totalScanX – Handbuch
 
-Version 2026.12.20 · Copyright © Rainer Brell
+Version 2026.12.26 · Copyright © Rainer Brell
 
 **Papier auflegen, Leertaste drücken, lesen.** So einfach kommt Gedrucktes mit totalScanX zu Ihnen: der Brief vom Amt, die Rechnung, das Lieblingsrezept oder ein ganzes Buch. totalScanX ist für blinde und sehbehinderte Menschen gemacht und lässt sich vollständig mit der Tastatur bedienen. Liegt das Blatt auf dem Kopf, dreht das Programm es von selbst richtig herum.
 
@@ -39,7 +39,9 @@ Viel Freude beim Entdecken!
 
 Mit den Links springen Sie direkt zum Kapitel. Im Handbuch (F1) bewegt sich der Fokus dabei auf die Überschrift des Kapitels; der Screenreader liest dort weiter.
 
-- [1. Voraussetzungen](#1-voraussetzungen)
+- [1. Voraussetzungen, Installation und Deinstallation](#1-voraussetzungen-installation-und-deinstallation)
+  - [Installation: totalScanX zum Laufen bringen](#installation-totalscanx-zum-laufen-bringen)
+  - [Deinstallation](#deinstallation)
 - [2. Programmstart](#2-programmstart)
 - [3. Das Hauptfenster](#3-das-hauptfenster)
   - [Nur-Lese- und Bearbeitungsmodus](#nur-lese--und-bearbeitungsmodus)
@@ -74,16 +76,49 @@ Mit den Links springen Sie direkt zum Kapitel. Im Handbuch (F1) bewegt sich der 
 
 ---
 
-## 1. Voraussetzungen
+## 1. Voraussetzungen, Installation und Deinstallation
 
 - Windows 10 oder 11.
 - Ein Scanner, der sich über **WIA** (Windows-Bilderfassung) oder **TWAIN** meldet.
-- Texterkennung: **Tesseract OCR**. Fehlt es, bietet das Programm vor dem ersten Scan an, es automatisch einzurichten (Internetverbindung nötig).
+- Texterkennung: **Tesseract OCR**. Fehlt es, bietet das Programm beim Start an, es in den Ordner von totalScanX zu laden (Internetverbindung nötig, keine Administratorrechte).
 - Optional: lokale KI für das Profil „Erfassen mit KI“. Die Einrichtung erfolgt beim Programmstart oder später über Einstellungen > Lokale KI installieren.
 
-Zum Starten genügt die Datei **totalScanX.exe**; eine Installation ist nicht nötig.
+### Installation: totalScanX zum Laufen bringen
 
-Neben der Programmdatei legt totalScanX bei Bedarf Ordner an, die zum Programm gehören und **nicht gelöscht** werden sollten: **OCRData** (Sprachdaten der Texterkennung), **ollama** (lokale KI mit ihren Modellen) und **nvda** (Hilfsdatei für die direkten NVDA-Ansagen). Wird einer davon gelöscht, lädt das Programm den Inhalt bei Bedarf erneut aus dem Internet.
+**totalScanX.exe ist keine Installationsdatei, sondern schon das fertige Programm.** Es gibt keinen Installationsassistenten: Sie legen die Datei in einen Ordner und starten sie von dort. So geht es Schritt für Schritt:
+
+1. **Ordner anlegen:** Legen Sie einen festen Ordner für totalScanX an, zum Beispiel **C:\totalScanX**. Dafür sind keine Administratorrechte nötig. Nehmen Sie nicht den Ordner Downloads, den Desktop oder einen Ordner, den Sie öfter aufräumen: totalScanX legt neben sich weitere Ordner an, die dort bleiben müssen (siehe unten).
+2. **Datei verschieben:** Verschieben Sie die heruntergeladene Datei **totalScanX.exe** aus dem Ordner Downloads in diesen Ordner. Im Explorer: Datei markieren, Strg+X, in den neuen Ordner wechseln, Strg+V.
+3. **Starten:** Drücken Sie im Explorer auf totalScanX.exe die Eingabetaste.
+4. **Warnung von Windows beim ersten Start:** Weil totalScanX ein kleines privates Projekt ohne kostenpflichtige Signatur ist, zeigt Windows beim ersten Start oft die Meldung „Der Computer wurde durch Windows geschützt“. Wählen Sie dann **Weitere Informationen** und danach **Trotzdem ausführen**. Auch der Browser fragt beim Herunterladen manchmal nach, ob die Datei behalten werden soll; wählen Sie dort „Beibehalten“. Die Meldung von Windows kommt nur beim ersten Start.
+5. **Erster Start:** totalScanX führt Sie durch die Einrichtung. Fehlt die Texterkennung Tesseract OCR, bietet es an, sie zu laden (mit den Sprachpaketen etwa 70 MB). Sie kommt in den Ordner von totalScanX; Administratorrechte sind dafür nicht nötig. Danach fragt es, ob die lokale KI eingerichtet werden soll; das können Sie auch später nachholen. Mehr dazu in Abschnitt 2.
+6. **Bequem starten:** Ab dem zweiten Start bietet totalScanX an, einen Eintrag im Startmenü, eine Verknüpfung auf dem Desktop und ein Tastenkürzel (vorgegeben Strg+Alt+T) anzulegen. Dann müssen Sie den Ordner nicht mehr öffnen.
+
+Updates installiert totalScanX selbst: Es ersetzt die Programmdatei am selben Ort, Einstellungen, Ordner und Verknüpfungen bleiben erhalten.
+
+Neben der Programmdatei legt totalScanX bei Bedarf Ordner an, die zum Programm gehören und **nicht gelöscht** werden sollten: **tesseract** (die Texterkennung Tesseract OCR), **OCRData** (Sprachdaten der Texterkennung), **ollama** (lokale KI mit ihren Modellen) und **nvda** (Hilfsdatei für die direkten NVDA-Ansagen). Wird einer davon gelöscht, lädt das Programm den Inhalt bei Bedarf erneut aus dem Internet.
+
+Ihre Einstellungen speichert totalScanX im Ordner **%APPDATA%\totalScanX**, Ihre Dokumente standardmäßig im Ordner **Dokumente\totalScanX**.
+
+### Deinstallation
+
+Da totalScanX nicht installiert wird, erscheint es nicht in der Liste der installierten Apps von Windows. So entfernen Sie es vollständig:
+
+1. **In totalScanX alles austragen:** Wählen Sie **Hilfe > totalScanX entfernen vorbereiten**. totalScanX trägt dann alles aus, was es in Windows eingerichtet hat: die Verknüpfung für tsx-Dateien, den Eintrag im Startmenü, die Verknüpfung auf dem Desktop und die Scannertasten bei Windows. Für die Scannertasten fragt Windows nach Ihrer Zustimmung, und der Scanner muss dafür angeschlossen und eingeschaltet sein. Danach öffnet sich der Programmordner im Explorer, und totalScanX wird beendet. Klappt etwas nicht, nennt totalScanX es und bleibt geöffnet, damit Sie es noch einmal versuchen können.
+
+    Von Hand geht es so: Einstellungen > Allgemeine Einstellungen, Registerkarte „Allgemein“: die Kontrollfelder „tsx-Dateien mit totalScanX öffnen“, „Eintrag im Startmenü für totalScanX“ und „Verknüpfung auf dem Desktop für totalScanX“ abwählen und mit OK bestätigen; Registerkarte „Scannertasten“: mit **Bei Windows austragen** austragen, falls die Tasten eingetragen waren. Danach totalScanX beenden.
+
+2. **totalScanX beenden**, falls es noch läuft (Alt+F4).
+3. **Programmordner löschen:** den Ordner mit totalScanX.exe samt den Ordnern tesseract, OCRData, ollama und nvda, der Protokolldatei totalScanX.log und gegebenenfalls „totalScanX Handbuch.html“. Allein der Ordner ollama kann mit der lokalen KI rund 8 GB groß sein. Meldet Windows, dass eine Datei noch verwendet wird, starten Sie den Computer neu und löschen danach.
+4. **Einstellungen löschen:** Windows+R drücken, **%APPDATA%** eingeben, Eingabe, und dort den Ordner **totalScanX** löschen.
+5. **Ihre Dokumente:** Der Ordner Dokumente\totalScanX enthält Ihre gespeicherten Dokumente. Löschen Sie ihn nur, wenn Sie sie nicht mehr brauchen.
+6. **Tesseract OCR deinstallieren** (nur, wenn es in Windows installiert ist und kein anderes Programm es braucht). Normalerweise liegt Tesseract OCR im Ordner von totalScanX und ist mit Schritt 3 schon gelöscht. Bis Version 2026.12.20 hat totalScanX es dagegen in Windows installiert. Dann lässt es sich wie jede andere App entfernen:
+    - **Über Windows:** Windows+I drücken, „Apps“ wählen, dann „Installierte Apps“ (unter Windows 10 „Apps und Features“). Im Suchfeld **Tesseract** eingeben, den Eintrag „Tesseract-OCR“ wählen und **Deinstallieren**. Windows fragt nach Administratorrechten.
+    - **Für Fortgeschrittene über winget:** Eine Eingabeaufforderung oder PowerShell öffnen und eingeben:
+
+        `winget uninstall --id UB-Mannheim.TesseractOCR -e`
+
+        winget fragt bei Bedarf selbst nach Administratorrechten.
 
 ## 2. Programmstart
 
@@ -92,12 +127,13 @@ Auf langsameren Computern dauert der Start einige Sekunden, bis das Fenster ersc
 1. totalScanX startet auch ohne Scanner. Sie können also jederzeit eine gespeicherte Datei öffnen und bearbeiten, Bilder und PDF-Dateien mit der Texterkennung oder der KI erkennen lassen, eine Hörfassung erstellen oder das Handbuch lesen, auch wenn kein Scanner angeschlossen oder eingeschaltet ist.
 2. Nach Scannern sucht das Programm beim Start im Hintergrund über WIA und TWAIN. Der Start wartet nicht darauf, und es erscheint dabei keine Frage. Ist der zuletzt benutzte Scanner da, wird er ohne Rückfrage verwendet; gibt es noch keinen zuletzt benutzten Scanner und genau einen gefundenen, wird dieser verwendet. Ist kein Scanner bereit, steht in der Statusleiste „kein Scanner bereit“. Ist die Suche fertig und kein Startdialog mehr offen, meldet totalScanX einmal, wie es steht: **„Scanner LiDE 400 (WIA) ist bereit.“** oder **„Kein Scanner aktiv.“** Die Meldung steht in der Statusleiste und kommt über Sprache und Braille, wenn NVDA Meldungen direkt sprechen darf (Abschnitt 12). Sie wartet, bis NVDA das Fenster vorgelesen hat. Wird gleich nach dem Start schon gescannt, etwa über eine Scannertaste, entfällt sie.
 3. **Erst beim Scannen** wird der Scanner wirklich gebraucht. Ist er dann nicht bereit, sucht totalScanX erneut (Ansage „Scanner wird gesucht“). Fehlt der zuletzt benutzte Scanner, aber ein anderer ist da, fragt ein Auswahldialog, welcher verwendet werden soll; die Wahl wird gemerkt. Wird gar kein Scanner gefunden, erscheint die Meldung **„Kein Scanner gefunden“** mit einer kurzen Prüfliste (Kabel, Einschalten, Transportsicherung, Treiber, andere Scanprogramme). Mit **Erneut suchen** wird neu gesucht, mit **Abbrechen** arbeiten Sie ohne Scanner weiter; das Programm bleibt offen. Meldet der Scanner beim Scannen einen Fehler, etwa weil er inzwischen ausgeschaltet wurde, sucht totalScanX vor dem nächsten Scan ebenfalls neu. Scanner erscheinen mit ihrer Schnittstelle, zum Beispiel „LiDE 400 (WIA)“.
-4. **Tesseract OCR:** Danach prüft das Programm, ob die Texterkennung Tesseract OCR installiert ist. Fehlt sie, erscheint ein Hinweis mit der Frage, ob sie jetzt installiert werden soll. Der Hinweis nennt, dass dafür **Administratorrechte** nötig sind: Windows zeigt dazu eine Meldung (Benutzerkontensteuerung), die Sie mit „Ja“ bestätigen müssen. Wählen Sie **Beenden** oder kann die Installation nicht durchgeführt werden, schließt sich das Programm, denn ohne Tesseract OCR kann totalScanX nicht arbeiten. Fehlen nur die Sprachpakete Deutsch und Englisch, werden sie automatisch geladen.
+4. **Tesseract OCR:** Danach prüft das Programm, ob die Texterkennung Tesseract OCR vorhanden ist. Fehlt sie, fragt es, ob sie jetzt geladen werden soll (mit den Sprachpaketen etwa 70 MB). Tesseract OCR kommt in den Ordner **tesseract** neben totalScanX.exe; in Windows wird nichts installiert, und **Administratorrechte sind nicht nötig**. Ist Tesseract OCR auf dem Computer schon installiert, benutzt totalScanX dieses, und es wird nichts geladen. Wählen Sie **Beenden** oder klappt das Laden nicht, schließt sich das Programm, denn ohne Tesseract OCR kann totalScanX nicht arbeiten. Fehlen nur die Sprachpakete Deutsch und Englisch, werden sie automatisch geladen.
 5. **Lokale KI:** Ist die lokale KI noch nicht installiert, fragt das Programm, ob sie installiert werden soll. Sie benötigt etwa 8 GB Speicherplatz; das Programm prüft vor der Frage, ob so viel frei ist, und nennt den freien Platz. Die Frage nennt die Vorteile gegenüber einer Online-KI (Ihre Dokumente bleiben auf Ihrem Computer, nach der Installation ist keine Internetverbindung nötig, kein Konto, keine Kosten) und den Nachteil, dass die Verarbeitung etwas länger dauern kann. Wählen Sie **Später**, startet das Programm trotzdem; die Frage kommt dann nicht mehr, und die KI lässt sich jederzeit über **Einstellungen > Lokale KI installieren** nachinstallieren. Ist zu wenig Platz frei, weist das Programm darauf hin.
 6. **Scannertasten:** Hat der Scanner Tasten (WIA), fragt das Programm beim ersten Scan mit diesem Scanner (oder nach der Wahl in der Geräteauswahl) einmalig, ob sie mit Profilen belegt werden sollen, und öffnet bei „Belegen“ gleich die Auswahl. Danach bietet es an, sich bei Windows für die Tasten einzutragen (Abschnitt 11). Die Belegung lässt sich später unter Einstellungen > Allgemeine Einstellungen > Scannertasten ändern.
 7. Ist die automatische Update-Prüfung eingeschaltet und besteht eine Internetverbindung, prüft das Programm auf eine neuere Version (siehe Abschnitt 13).
 8. Läuft der Screenreader NVDA und wurde noch nicht entschieden, fragt das Programm, ob es eine kleine Hilfsdatei laden soll, damit NVDA wichtige Meldungen direkt sprechen kann (siehe Abschnitt 12).
 9. **totalScanX ist bereit:** Sind beim ersten Start alle Fragen beantwortet und alle Einrichtungen abgeschlossen, erscheint einmalig die Meldung „totalScanX ist bereit“. Sie nennt Ihren Scanner (oder dass zurzeit keiner bereit ist) und das aktive Profil und fasst den Einstieg zusammen: Seite auflegen und mit der **Leertaste** oder **F4** erfassen, Esc bricht ab, Strg+Bild ab und Strg+Bild auf blättern, Strg+S speichert, Strg+E schaltet den Bearbeitungsmodus, Alt öffnet die Menüleiste, **F1** öffnet das Handbuch. Nach **OK** stehen Sie im Hauptfenster und können sofort erfassen. Die Meldung kommt danach nicht mehr von selbst; Sie finden sie jederzeit unter **Hilfe > Erste Schritte**.
+10. **Verknüpfungen:** Ab dem zweiten Start fragt totalScanX einmalig, ob es Verknüpfungen anlegen soll: einen Eintrag im Startmenü (Windows-Taste drücken, „totalScanX“ tippen, Eingabe) und eine Verknüpfung auf dem Desktop. Dazu wählen Sie ein Tastenkürzel, vorgegeben ist Strg+Alt+T. Damit starten Sie totalScanX von überall; läuft es schon, holt das Tastenkürzel das Fenster nach vorn. Gibt es schon eine Verknüpfung namens totalScanX, fragt das Programm nicht. Wählen Sie „Nicht jetzt“, kommt die Frage nicht wieder; Sie können die Verknüpfungen jederzeit unter Einstellungen > Allgemeine Einstellungen anlegen. Liegt totalScanX im Ordner Downloads, auf dem Desktop oder in einem Ordner für temporäre Dateien, weist die Frage darauf hin: Wird dieser Ordner aufgeräumt, funktioniert die Verknüpfung nicht mehr. Legen Sie totalScanX dann besser vorher in einen festen Ordner, zum Beispiel C:\totalScanX, zusammen mit den Ordnern OCRData, ollama und nvda. Verschieben Sie totalScanX später, passt das Programm beim nächsten Start seine Verknüpfungen von selbst an.
 
 Ist die Protokolldatei eingeschaltet (Einstellungen > Allgemeine Einstellungen, Standard: aus, oder Start mit dem Parameter `-log`), wird beim Start hineingeschrieben, welches Betriebssystem (32/64 Bit) läuft und welche Scanner über welche Schnittstelle gefunden wurden (siehe Abschnitt 14).
 
@@ -147,6 +183,10 @@ Die normale Texterkennung (Tesseract) ist für gedruckten Text gemacht; bei Hand
 
 So geht es: Wählen Sie das Profil **Erfassen mit KI** (Menü Erfassen > Profil) und erfassen Sie die Seite wie gewohnt mit F4 oder der Leertaste. Ist eine Seite schon mit einem anderen Profil erfasst und das Originalbild gespeichert, wählen Sie das Profil „Erfassen mit KI“ und dann Menü Erfassen > Neu erkennen; die Seite muss dafür nicht neu aufgelegt werden. Voraussetzung ist die eingerichtete lokale KI (Abschnitt 12, Lokale KI).
 
+**Breite Seiten mit Spalten**, zum Beispiel Speisekarten, Faltblätter oder Seiten im Querformat, teilt totalScanX für die KI an den Lücken zwischen den Spalten in mehrere Teile und liest sie von links nach rechts. Die Zwischenansagen nennen den Teil, etwa „Die KI schreibt Teil 2 von 5“. Eine große Karte dauert so gut zwei Minuten je Seite, je nach Rechner auch länger. Wiederholt die KI immer wieder dieselben Zeilen, bricht totalScanX diesen Teil ab und streicht die Wiederholungen.
+
+**Gegenprüfung:** Die KI kann Zeilen auslassen oder Preise und Kennzeichen für Allergene falsch lesen. totalScanX vergleicht ihren Text deshalb mit dem Text der PDF-Datei, bei gescannten Seiten mit der Texterkennung durch Tesseract. Was fehlt oder abweicht, steht am Ende der Seite unter „Bitte prüfen“. Bei gescannten Seiten ist auch dieser Vergleich nicht unfehlbar. Bei PDF-Dateien mit Textebene ist der Text, der gleich beim Öffnen erscheint, der zuverlässigste; Strg+Z holt ihn nach dem Neu erkennen zurück.
+
 Wie gut das klappt, hängt von der Schrift ab: Deutliche, ordentliche Handschrift wird meist gut gelesen, eine eilige oder sehr verschnörkelte Schrift dagegen nur teilweise oder fehlerhaft. Eine Auflösung von 300 dpi und eine gerade aufgelegte Seite helfen. Prüfen Sie wichtige Angaben wie Namen, Telefonnummern und Beträge, etwa indem Sie eine sehende Person gegenlesen lassen.
 
 ### Qualitätsmeldung bei unsicherer Erkennung
@@ -157,7 +197,7 @@ Ist die lokale KI eingerichtet, fragt das Programm, ob sie die Seite neu lesen s
 
 ### Neu erkennen
 
-Gefällt die Qualität nicht, kann die Seite (oder das ganze Dokument) aus dem gespeicherten Originalbild neu erkannt werden. Voraussetzung: Im Profil war „Gescanntes Bild zur Seite speichern (Originalansicht)“ eingeschaltet. Der bisherige Text der Seite wird ersetzt (Strg+Z macht das rückgängig). Für die Neuerkennung wirkt die vorübergehende Umschaltung „Spalten erkennen“. Erkannt wird mit dem aktiven Profil; das Programm sagt „Neu erkennen mit“ und den Namen des Profils an. Wie beim Erfassen erscheint kein Fortschrittsdialog: Der aktuelle Schritt steht in der Statusleiste, der Arbeitston läuft (wenn das Profil ihn vorsieht), bei längeren Vorgängen kommt alle 15 Sekunden eine Ansage, und Esc bricht ab.
+Gefällt die Qualität nicht, kann die Seite (oder das ganze Dokument) aus dem gespeicherten Originalbild neu erkannt werden. Voraussetzung: Im Profil war „Gescanntes Bild zur Seite speichern (Originalansicht)“ eingeschaltet. Bei geöffneten PDF- und Bilddateien ist das Originalbild immer vorhanden. Der bisherige Text der Seite wird ersetzt (Strg+Z macht das rückgängig). Für die Neuerkennung wirkt die vorübergehende Umschaltung „Spalten erkennen“. Erkannt wird mit dem aktiven Profil; das Programm sagt „Neu erkennen mit“ und den Namen des Profils an. Wie beim Erfassen erscheint kein Fortschrittsdialog: Der aktuelle Schritt steht in der Statusleiste, der Arbeitston läuft (wenn das Profil ihn vorsieht), bei längeren Vorgängen kommt alle 15 Sekunden eine Ansage, und Esc bricht ab.
 ## 5. Profile
 
 Ein Profil ist eine Sammlung von Einstellungen zum **Erfassen** und **Verarbeiten**. Das aktive Profil wird in der Statusleiste genannt. Wechseln: Menü Erfassen > Profil. Verwalten: **Einstellungen > Profil-Einstellungen**.
@@ -260,8 +300,24 @@ Wie Sie ein Blatt direkt kopieren, steht in Abschnitt 5 unter „Kopie drucken�
   - **Durchsuchbares PDF (.pdf)**: Jede Seite zeigt das Originalbild, wie es gescannt wurde; darunter liegt unsichtbar der erkannte Text an der richtigen Stelle. Empfänger sehen das Schreiben im Original und können darin suchen, Text markieren und kopieren; ein Screenreader liest den Text vor. Die Textschicht erzeugt Tesseract OCR beim Speichern neu aus dem Originalbild (etwa zwei Sekunden je Seite). **Wichtig:** Ihre Korrekturen am Text und der Text aus „Erfassen mit KI“ stehen deshalb nicht in diesem PDF; wenn es auf den korrigierten Text ankommt, geben Sie das Word-Dokument weiter. Seiten ohne Originalbild werden als reine Textseiten mit Ihrem Text gesetzt. Esc bricht das Erstellen ab.
   - **Textdatei (.txt), RTF-Datei (.rtf), HTML-Datei (.html)**: nur der Text, ohne Bilder und Lesezeichen.
   - **PDF nur mit Originalbildern, ohne Text (.pdf)**: nur die Bilder der Seiten; nicht durchsuchbar und für Screenreader nicht lesbar. Nur möglich, wenn Originalbilder vorhanden sind.
-- **Öffnen**: .tsx, .txt, .rtf, .pdf und Bilddateien (.png, .jpg, .bmp, .tif, .gif, .pcx). PDFs mit Textebene werden direkt übernommen, reine Bild-PDFs und Bilder werden per Texterkennung erkannt (mit festen Einstellungen und den Standard-Erkennungssprachen, unabhängig vom aktiven Profil; ob mit Tesseract oder der Windows-Texterkennung, legen Sie unter Einstellungen > Allgemeine Einstellungen fest).
+- **Öffnen**: .tsx, .txt, .rtf, .pdf und Bilddateien (.png, .jpg, .bmp, .tif, .gif, .pcx). Bei PDFs mit Textebene übernimmt totalScanX den genauen Text der Datei, siehe „PDF-Dateien mit Textebene“ weiter unten. Von jeder PDF-Seite wird auch das Seitenbild gespeichert (Originalansicht). Erkannt werden reine Bild-PDFs und Bilder beim Öffnen (mit festen Einstellungen und den Standard-Erkennungssprachen, unabhängig vom aktiven Profil; ob mit Tesseract oder der Windows-Texterkennung, legen Sie unter Einstellungen > Allgemeine Einstellungen fest).
 - **Aus dem Explorer öffnen**: Ist totalScanX für tsx-Dateien eingetragen (Einstellungen > Allgemeine Einstellungen > Registerkarte Allgemein, „tsx-Dateien mit totalScanX öffnen“), öffnet Eingabe oder Doppelklick auf eine tsx-Datei im Explorer sie in totalScanX. Läuft totalScanX schon, öffnet das laufende Programm die Datei und kommt nach vorn.
+
+**PDF-Dateien mit Textebene**
+
+- **Vollständig:** totalScanX zählt nach, dass jedes Zeichen der Textebene im Dokument ankommt. Zeichen, die in der PDF-Datei keinen Text haben und deshalb von Screenreadern übergangen werden, liest es aus dem Seitenbild. Bleibt etwas unlesbar, steht dort `[?]`, und eine Meldung nennt die Seite.
+- **Text in Bildern:** Steht Text nur als Bild auf der Seite, zum Beispiel in einem Logo, erkennt totalScanX ihn und setzt ihn ans Ende der Seite unter „Text in Bildern“. Tabellen mit Linien werden Zelle für Zelle gelesen, zum Beispiel „A: Mit Farbstoff; 1: Glutenhaltiges Getreide“. Dieser Teil kann Lesefehler enthalten, vor allem bei Zierschrift.
+- **Speisekarten, Preislisten und Tabellen** werden Spalte für Spalte gelesen. Name und Preis stehen in derselben Zeile, hochgestellte Kennzeichen für Zusatzstoffe und Allergene in Klammern hinter dem Namen, zum Beispiel „ULTIMATE NACHOS (1,A1,G,I) 10,2“. Mehrere Preise sind durch Strichpunkt getrennt, Mengen mit Preis stehen zusammen: „0,3 l: 4,6; 0,5 l: 6,2“.
+- Steht der Preis in der PDF-Datei mittig unter dem Gericht, setzt totalScanX ihn hinter den Namen; die Beschreibung folgt in der nächsten Zeile.
+- Andere Seiten behalten die Reihenfolge, die in der PDF-Datei festgelegt ist.
+- Das Öffnen dauert dadurch einige Sekunden je Seite. Mit Esc brechen Sie ab.
+
+**Speisekarten als Bild oder Scan, Preislisten in Bild-PDF-Dateien**
+
+- Findet die Texterkennung mit Tesseract mehrere Preise auf der Seite und handelt es sich um eine Speisekarte oder um die Seite einer PDF-Datei, sucht totalScanX das Bild noch einmal gründlich ab und setzt Nummer, Name, Kennzeichen und Preis in eine Zeile, zum Beispiel „28A. PIDE MIT SUCUK (1,2,4,A,G,C) 8.20 €“. Das dauert etwa 10 bis 20 Sekunden je Seite. Im Profil muss die Spaltenerkennung eingeschaltet sein. Andere gescannte Seiten mit Beträgen, zum Beispiel Rechnungen, Briefe oder Prospekte, bleiben so, wie sie erkannt wurden.
+- Ein Fragezeichen in der Klammer, zum Beispiel „(L?)“, bedeutet: Dieses Kennzeichen ist nicht sicher gelesen.
+- Zierschrift, die sich nicht lesen lässt, erscheint als „[nicht lesbar]“. Abweichungen zwischen den Durchgängen stehen am Ende der Seite unter „Bitte prüfen“.
+- Bei Bildern sind Lesefehler nie ganz auszuschließen. Fragen Sie bei Allergien bitte immer im Restaurant nach.
 
 Beim Schließen eines Dokuments oder Beenden des Programms fragt totalScanX bei ungespeicherten Änderungen: **Speichern**, **Nicht speichern** oder **Abbrechen**. Das gilt auch vor einem Update. Nach **Speichern** meldet totalScanX „Gespeichert und geschlossen:“ beziehungsweise beim Beenden „Gespeichert: … totalScanX wird beendet.“ Beim Beenden bleibt das Fenster dafür etwa zwei Sekunden stehen.
 
@@ -384,7 +440,7 @@ Scannertasten: Bei WIA-Scannern liest das Programm aus dem Treiber, welche Taste
 ## 12. Einstellungen
 
 - **Allgemeine Einstellungen** (vier Registerkarten, Strg+Tab wechselt):
-  - **Allgemein**: Ordner für Ihre Dokumente, Start im Bearbeitungsmodus, automatische Updates, Protokolldatei, Ansagen über NVDA, erste und zweite Erkennungssprache, Texterkennung beim Öffnen von Bildern und PDF-Dateien (Tesseract oder Windows-Texterkennung).
+  - **Allgemein**: Ordner für Ihre Dokumente, Start im Bearbeitungsmodus, automatische Updates, Protokolldatei, Ansagen über NVDA, erste und zweite Erkennungssprache, Texterkennung beim Öffnen von Bildern und PDF-Dateien (Tesseract oder Windows-Texterkennung), Eintrag im Startmenü und Verknüpfung auf dem Desktop für totalScanX, Tastenkürzel zum Starten (Strg+Alt und ein Buchstabe oder keines). Das Tastenkürzel gehört zum Eintrag im Startmenü; gibt es keinen, zur Verknüpfung auf dem Desktop. Die Buchstaben E, M, N und Q stehen nicht zur Wahl: Strg+Alt mit E, M oder Q schreibt auf deutschen Tastaturen €, µ und @, und Strg+Alt+N startet NVDA. Wirkt das Tastenkürzel nicht sofort, hilft einmal Abmelden und wieder Anmelden.
   - **KI-Anweisungen**: die Anweisungen, die „Mit KI bearbeiten“ (F2) an die lokale KI gibt. Wählen Sie unter **Aufgabe** einen Eintrag und ändern Sie die **Anweisung an die KI**; mit **Auf Standard zurücksetzen** kehrt der Eintrag zum ursprünglichen Wortlaut zurück. Bei „Frage zum Text beantworten“ und „Eigene Anweisung“ steht `%s` für die Eingabe, die Sie im F2-Dialog machen; fehlt `%s`, wird die Eingabe hinten angehängt. Der letzte Eintrag ist eine **gespeicherte eigene Anweisung**: Sie geben ihr einen Namen (erscheint in der Aufgabenliste von F2) und schreiben die Anweisung selbst. Sie wirkt auf den gewählten Text (Seite oder Dokument). Ist sein Text leer, weist F2 darauf hin. Geändert wird erst nach OK.
   - **Scannertasten**: Für jede Taste, die Ihr Scanner meldet, wählen Sie ein Profil oder „(keine Belegung)“ (siehe Abschnitt 11). Meldet der Treiber keine Tasten, werden die üblichen Tastenereignisse trotzdem überwacht. Bei TWAIN-Scannern gibt es keine Tasten.
   - **Töne**: Hier stellen Sie ein, wie die Töne der Erfassung klingen: der **Startton** (die Erfassung beginnt), der **Arbeitston** (wiederholt sich während der Erfassung) und der **Fertigton** (der Scan ist fertig). Für jeden Ton gibt es die Tonhöhe in Hertz (100 bis 4000, höhere Zahl = höherer Ton), die Länge in Millisekunden (20 bis 1000) und eine Schaltfläche zum Anhören. Beim Arbeitston stellen Sie zusätzlich den **Abstand in Sekunden** ein (1 bis 30, Standard 3). „Alle Töne auf Standard zurücksetzen“ stellt die ursprünglichen Werte wieder her (Startton 600 Hertz, Arbeitston 450 Hertz, Fertigton 900 Hertz, je 70 Millisekunden, Abstand 3 Sekunden). Ob ein Ton überhaupt gespielt wird, bestimmt weiterhin das Profil.
@@ -405,11 +461,13 @@ Für „Erfassen mit KI“ lädt das Programm auf Wunsch eine lokale KI-Software
 ## 13. Handbuch, Über und Updates
 
 - **Handbuch** (F1): zeigt dieses Handbuch als Webseite im Programmfenster. Das Handbuch ist in der Programmdatei enthalten; eine zusätzliche Datei ist nicht nötig. Mit Strg+Bild auf/ab, Pfeiltasten oder dem Lesemodus des Screenreaders navigieren Sie durch die Überschriften und Listen; Esc schließt.
+- **Handbuch als Datei speichern** (Strg+F1): speichert dieses Handbuch als Webseite „totalScanX Handbuch.html“, damit Sie es auch ohne totalScanX lesen, im Browser durchsuchen, drucken oder weitergeben können. Die Datei kommt in den Ordner, in dem auch totalScanX liegt. Darf totalScanX dort nicht schreiben (zum Beispiel unter C:\Programme), kommt sie in den Ordner für Ihre Dokumente. totalScanX sagt, wo die Datei liegt, und fragt, ob sie gleich im Browser geöffnet werden soll. Eine ältere Fassung wird überschrieben; speichern Sie das Handbuch deshalb nach einem Update neu. Die Links im Inhaltsverzeichnis funktionieren auch in der Datei.
 - **Erste Schritte**: zeigt die kurze Einstiegshilfe mit Scanner, aktivem Profil und den wichtigsten Tasten, die nach dem ersten Start einmalig als Meldung „totalScanX ist bereit“ erscheint.
 - **Unterstützte Scanner**: zeigt eine Liste der Scanner, mit denen totalScanX bei Anwendern erfolgreich gescannt hat, sortiert nach Hersteller. Jede Zeile nennt Hersteller, Scanner und in Klammern die Anschlussart (WIA, TWAIN oder TWAIN 32 Bit), zum Beispiel „Canon \ CanoScan LiDE 400 (WIA)“. Mit dem Anfangsbuchstaben springen Sie zum Hersteller; Esc schließt. Die Liste wird bei jedem Öffnen aus dem Internet geladen. Ist der Server nicht erreichbar, sehen Sie die zuletzt geladene Liste mit ihrem Datum. Fehlt Ihr Scanner in der Liste, kann er trotzdem funktionieren.
   - **Meine Scanner hinzufügen**: totalScanX merkt sich ab Version 2026.12.11 auf Ihrem Computer jeden Scanner, mit dem ein Scan gelungen ist und der noch nicht in der Liste steht. Mit dieser Schaltfläche nehmen Sie ihn in die Liste auf. Vorher zeigt eine Rückfrage genau die Einträge, die hinzugefügt werden: Hersteller, Scanner und Anschlussart. Mit **Hinzufügen** werden sie übertragen und sind dann für alle Anwender sichtbar, mit **Abbrechen** oder Esc wird nichts hinzugefügt. Sobald der Server die Einträge bestätigt hat, löscht totalScanX sie auf Ihrem Computer. Klappt die Übertragung nicht, bleiben sie gemerkt, und Sie können es später erneut versuchen.
 - **Über**: Programmname, Versionsnummer und Copyright, dazu die Nutzungsbedingungen: totalScanX ist kostenlos und darf unverändert und unentgeltlich weitergegeben werden; für das Programm und die Scanergebnisse wird keine Haftung übernommen; es ist ein privates Projekt ohne Anspruch auf Hilfe oder Weiterentwicklung. Hilfe gibt es per E-Mail an totalScanX@nvda-nachhaltig.de. Der Text steht in einem schreibgeschützten Feld, das Sie mit den Pfeiltasten zeilenweise lesen. **E-Mail schreiben** öffnet Ihr E-Mail-Programm mit dieser Adresse; **Schließen** oder Esc schließt das Fenster. Die Versionsnummer ist das Datum der letzten Änderung im Format JJJJ.MM.TT; erscheinen an einem Tag mehrere Versionen, bekommt die spätere eine Zusatzzahl, zum Beispiel 2026.11.25.1.
 - **Nach Updates suchen**: prüft die Veröffentlichungen auf GitHub (https://github.com/nvda-nachhaltig/totalScanX/releases). Gibt es eine neuere Version, fragt das Programm, ob es sie herunterladen und installieren soll. Vorher werden ungespeicherte Dokumente abgefragt. Dann lädt es die neue Programmdatei (Esc bricht ab), beendet sich, ersetzt die Programmdatei und startet neu. Das dauert nach dem Beenden einige Sekunden. Die neue Version steht dort auch zum Herunterladen von Hand bereit: unter „Assets“ die Datei totalScanX.exe.
+- **totalScanX entfernen vorbereiten**: trägt vor dem Löschen von totalScanX alles aus, was es in Windows eingerichtet hat (tsx-Dateien, Startmenü, Desktop, Scannertasten), öffnet den Programmordner im Explorer und beendet totalScanX. Ihre Dokumente und Einstellungen bleiben erhalten, ebenso ein in Windows installiertes Tesseract OCR. Wie Sie totalScanX vollständig entfernen, steht in Abschnitt 1 unter „Deinstallation“.
 
 ## 14. Protokolldatei
 
@@ -449,11 +507,12 @@ Bitte schicken Sie bei Problemen diese Datei mit.
 - **TWAIN** wird ebenfalls unterstützt (Scan ohne Treiberoberfläche), sowohl mit 64-Bit- als auch mit 32-Bit-TWAIN-Treibern. Viele Scannertreiber bringen nur ein 32-Bit-TWAIN-Modul mit, das ein 64-Bit-Programm nicht direkt laden kann. Für solche Treiber startet totalScanX bei jedem Scan ein kleines mitgeliefertes 32-Bit-Hilfsprogramm, das nach dem Scan wieder endet; Sie müssen dafür nichts einrichten. Gibt es einen Treiber in beiden Bitbreiten, verwendet totalScanX den 64-Bit-Treiber. Den TWAIN-Quellenverwalter, den Windows in der 64-Bit-Fassung nicht mitbringt, enthält totalScanX selbst (TWAIN Working Group, freie Lizenz LGPL); ein Scanner mit TWAIN-Treiber erscheint deshalb auch dann in der Geräteauswahl, wenn sonst kein Programm auf dem Rechner TWAIN eingerichtet hat. Welche TWAIN-Treiber auf dem Rechner liegen, steht im Protokoll. Geprüft ist der TWAIN-Scan mit einem Scanner mit 64-Bit-TWAIN-Treiber und mit einem Buchscanner mit 32-Bit-TWAIN-Treiber. Liefert der Treiber nach drei Minuten kein Bild, bricht totalScanX mit einer Meldung ab. Der erste Scan nach einer längeren Pause kann gut eine Minute dauern, weil der Scanner seine Lampe aufwärmt; danach geht es deutlich schneller. Manche TWAIN-Treiber zeigen beim Scannen ein eigenes Fortschrittsfenster ohne Titel, das kurz in den Vordergrund kommt; danach kommt totalScanX von selbst wieder nach vorn. Zeigt ein TWAIN-Treiber trotzdem ein Fortschrittsfenster, blendet totalScanX es aus; es bekommt auch nicht den Fokus. Meldungen des Treibers, etwa bei einem Papierstau, bleiben sichtbar, damit Ihr Screenreader sie vorlesen kann.
 - Angeboten werden nur Scanner, die gerade erreichbar sind. Ein TWAIN-Treiber bleibt installiert, auch wenn der Scanner ausgeschaltet oder nicht angeschlossen ist; totalScanX fragt deshalb bei jedem TWAIN-Treiber kurz nach, ob sein Gerät bereit ist, und lässt ihn sonst weg. Das gilt auch für Treiber, die statt „nicht erreichbar“ einen Speicherfehler melden, wenn ihr Scanner abgezogen ist. Schalten Sie den Scanner ein und öffnen Sie die Geräteauswahl erneut, erscheint er wieder.
 - Beide Schnittstellen erscheinen in der Geräteauswahl; dasselbe Gerät kann doppelt auftauchen, zum Beispiel als „(WIA)“ und als „(TWAIN)“. Ist der gewählte Scanner über seine Schnittstelle gerade nicht erreichbar, derselbe Scanner aber über die andere, verwendet totalScanX diese und sagt zum Beispiel „Scanner CanoScan LiDE 300 (WIA) ist bereit.“ Ihre Wahl in der Geräteauswahl bleibt dabei gemerkt: Ist die gewählte Schnittstelle wieder erreichbar, gilt wieder sie.
-- Bei der Suche prüft totalScanX jeden TWAIN-Treiber kurz. Manche Treiber, etwa die Scantreiber von Netzwerkdruckern, zeigen dabei eine eigene Meldung an. totalScanX schließt solche Meldungen bei der Suche von selbst. Antwortet ein Treiber trotzdem nicht, merkt sich totalScanX ihn und überspringt ihn bei allen weiteren Suchen; das steht im Protokoll. Soll ein übersprungener Treiber wieder geprüft werden, löschen Sie die Datei twain_skip.json im Ordner %APPDATA%\totalScanX.
+- Bei der Suche prüft totalScanX jeden TWAIN-Treiber kurz. Manche Treiber, etwa die Scantreiber von Netzwerkdruckern, zeigen dabei eine eigene Meldung an. totalScanX schließt solche Meldungen bei der Suche von selbst. Antwortet ein Treiber trotzdem nicht oder scheitert er erst nach langer Wartezeit, etwa weil der Drucker ausgeschaltet ist, merkt sich totalScanX ihn und überspringt ihn bei allen weiteren Suchen; das steht im Protokoll. Findet totalScanX sonst keinen Scanner, prüft es Treiber, die nur zu langsam waren, doch noch einmal. Soll ein übersprungener Treiber wieder geprüft werden, löschen Sie die Datei twain_skip.json im Ordner %APPDATA%\totalScanX.
 
 ## 16. Tastenübersicht
 
 - F1, Handbuch
+- Strg+F1, Handbuch als Datei speichern
 - F2, Mit KI bearbeiten (Zusammenfassen, Fragen, Übersetzen …)
 - F3, Brief auf einen Blick (Absender, Datum, Art, Betrag, Frist)
 - F4, Seite erfassen
@@ -505,6 +564,7 @@ Bitte schicken Sie bei Problemen diese Datei mit.
 - „Der Scannerkopf ist gesperrt“: Mechanische Transportsicherung am Scanner entriegeln, Scanner aus- und einschalten.
 - Scan schlägt gelegentlich fehl: Das Programm versucht es einmal erneut. Scanner kurz warten lassen; im Protokoll steht der Fehlertext.
 - Text ist Buchstabensalat: Meist falsch ausgerichtete Vorlage; das Programm dreht automatisch. Sonst Auflösung erhöhen oder „Ausrichtung der eingelegten Seite prüfen“ nutzen. Bei aufgeschlagenen Heften oder Büchern (zwei Seiten nebeneinander) „Doppelseite in zwei Seiten teilen“ einschalten oder mit dem Profil „Erfassen mit KI“ erfassen.
+- Tesseract OCR lässt sich nicht laden: Internetverbindung prüfen. Meldet totalScanX, dass es in seinen eigenen Ordner nicht schreiben darf, totalScanX.exe in einen Ordner wie C:\totalScanX verschieben. Ist Tesseract OCR nach dem Laden wieder verschwunden, hat es vermutlich ein Virenschutzprogramm entfernt; dort den Ordner von totalScanX als Ausnahme eintragen.
 - Fehlende Sprachdaten: Werden vor dem Scan zum Download angeboten (Internet nötig).
 - „Der Scanner ist gerade belegt“: Ein anderes Programm oder ein zweiter Treiber desselben Scanners greift gerade darauf zu. totalScanX versucht es von selbst eine halbe Minute lang erneut. Kommt die Meldung trotzdem, andere Scanprogramme schließen, den Scanner aus- und wieder einschalten und erneut scannen.
 - Der Scan läuft endlos, es kommt nur „Scanne“ oder „Der Scanner arbeitet seit … Sekunden. Vermutlich wärmt die Lampe noch auf“: Beim ersten Scan nach dem Einschalten zuerst bis zu zwei Minuten warten. Manche Scanner, etwa das Plustek OpticBook, wärmen so lange ihre Lampe auf, bevor sie losfahren. Wird es Ihnen zu lang, Esc drücken. Esc wirkt auch, wenn der Scannertreiber ein eigenes Fenster in den Vordergrund gebracht hat. Antwortet der Scannertreiber auch dann nicht, gibt totalScanX den Scan auf und sagt, dass der Treiber nicht mehr antwortet: bei WIA 45 Sekunden nach Esc, bei TWAIN zweieinhalb Minuten nach Esc, weil der TWAIN-Treiber die Lampe noch fertig aufwärmt. totalScanX bleibt bedienbar und lässt sich beenden. Hängt der Treiber beim Beenden noch, wartet totalScanX bis zu zehn Sekunden mit ausgeblendetem Fenster und beendet sich dann sofort. Danach den Scanner aus- und wieder einschalten und totalScanX neu starten. Tritt das immer wieder mit derselben Anschlussart auf (zum Beispiel TWAIN), unter **Geräteauswahl** denselben Scanner mit der anderen Anschlussart (WIA) wählen.
@@ -522,5 +582,29 @@ Bitte schicken Sie bei Problemen diese Datei mit.
 ---
 
 ## Änderungsverlauf
+
+### Version 2026.12.26
+
+Neue Funktionen:
+
+- Die Texterkennung Tesseract OCR wird nicht mehr in Windows installiert, sondern in den Ordner von totalScanX geladen. Administratorrechte sind dafür nicht mehr nötig. Ist Tesseract OCR schon installiert, wird es weiter benutzt.
+- totalScanX legt auf Wunsch einen Eintrag im Startmenü und eine Verknüpfung auf dem Desktop an, mit einem Tastenkürzel zum Starten (vorgegeben Strg+Alt+T). Ab dem zweiten Start fragt das Programm einmal danach; ändern lässt es sich unter Einstellungen > Allgemeine Einstellungen.
+- Strg+F1 (Hilfe > Handbuch als Datei speichern) speichert das Handbuch als Webseite „totalScanX Handbuch.html“ neben totalScanX, zum Lesen ohne das Programm, im Browser, zum Drucken oder Weitergeben.
+- Hilfe > totalScanX entfernen vorbereiten trägt vor dem Löschen alles aus, was totalScanX in Windows eingerichtet hat (tsx-Dateien, Startmenü, Desktop, Scannertasten), und öffnet danach den Programmordner.
+- PDF-Dateien mit Textebene, zum Beispiel Speisekarten, sind jetzt vollständig und zeilenweise gut zu lesen: Name, Kennzeichen und Preis stehen in einer Zeile, gesperrte Überschriften erscheinen als Wort, und Zeichen ohne hinterlegten Text sowie Text in Bildern liest totalScanX aus dem Seitenbild.
+- Gescannte Speisekarten sowie Speisekarten und Preislisten in PDF-Dateien, die nur aus Bildern bestehen, werden ebenfalls zeilenweise geordnet: Nummer, Name, Kennzeichen für Allergene und Preis stehen in einer Zeile.
+- Beim Öffnen einer PDF-Datei speichert totalScanX jetzt immer auch das Seitenbild. Damit funktioniert Erfassen > Neu erkennen für jede PDF-Datei.
+- Der Text von „Erfassen mit KI“ wird auf fehlende und abweichende Zeilen geprüft; sie stehen am Ende der Seite unter „Bitte prüfen“.
+- „Erfassen mit KI“ liest jetzt auch breite Seiten mit mehreren Spalten, zum Beispiel Speisekarten: totalScanX teilt sie an den Lücken zwischen den Spalten und gibt die Teile nacheinander an die KI. Wiederholt die KI immer wieder dieselben Zeilen, bricht totalScanX ab und streicht die Wiederholungen.
+- Das Handbuch erklärt jetzt in Abschnitt 1 Schritt für Schritt, wie totalScanX zum Laufen gebracht wird (totalScanX.exe ist keine Installationsdatei, sondern schon das Programm) und wie es samt Tesseract OCR wieder entfernt wird.
+
+Verbesserungen bei der Scannersuche:
+
+- Die Scannersuche dauert nicht mehr jedes Mal fast eine halbe Minute, wenn der Scantreiber eines Netzwerkdruckers seinen Drucker nicht findet. totalScanX merkt sich einen solchen Treiber und überspringt ihn.
+- Fehlt ein Scanner kurz in der Geräteliste von Windows, obwohl sein TWAIN-Treiber ihn erreicht, sieht totalScanX noch einmal nach, statt ihn aus der Auswahl zu nehmen.
+- Wird die Geräteauswahl geöffnet, während die Suche vom Programmstart noch läuft, wartet totalScanX auf deren Ergebnis und sucht nicht ein zweites Mal.
+- Manche Scanner, zum Beispiel Brother-Geräte im Netzwerk, melden Windows statt ihres Namens nur „No friendly name“. totalScanX nennt sie jetzt mit ihrer Gerätebeschreibung, etwa „Brother MFC-L2827DW LAN“, damit Sie Ihren Scanner erkennen.
+
+### Version 2026.12.20
 
 Dies ist die erste öffentliche Version von totalScanX.
