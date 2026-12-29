@@ -1,6 +1,6 @@
 # totalScanX – Handbuch
 
-Version 2026.12.26 · Copyright © Rainer Brell
+Version 2026.12.29 · Copyright © Rainer Brell
 
 **Papier auflegen, Leertaste drücken, lesen.** So einfach kommt Gedrucktes mit totalScanX zu Ihnen: der Brief vom Amt, die Rechnung, das Lieblingsrezept oder ein ganzes Buch. totalScanX ist für blinde und sehbehinderte Menschen gemacht und lässt sich vollständig mit der Tastatur bedienen. Liegt das Blatt auf dem Kopf, dreht das Programm es von selbst richtig herum.
 
@@ -183,9 +183,11 @@ Die normale Texterkennung (Tesseract) ist für gedruckten Text gemacht; bei Hand
 
 So geht es: Wählen Sie das Profil **Erfassen mit KI** (Menü Erfassen > Profil) und erfassen Sie die Seite wie gewohnt mit F4 oder der Leertaste. Ist eine Seite schon mit einem anderen Profil erfasst und das Originalbild gespeichert, wählen Sie das Profil „Erfassen mit KI“ und dann Menü Erfassen > Neu erkennen; die Seite muss dafür nicht neu aufgelegt werden. Voraussetzung ist die eingerichtete lokale KI (Abschnitt 12, Lokale KI).
 
-**Breite Seiten mit Spalten**, zum Beispiel Speisekarten, Faltblätter oder Seiten im Querformat, teilt totalScanX für die KI an den Lücken zwischen den Spalten in mehrere Teile und liest sie von links nach rechts. Die Zwischenansagen nennen den Teil, etwa „Die KI schreibt Teil 2 von 5“. Eine große Karte dauert so gut zwei Minuten je Seite, je nach Rechner auch länger. Wiederholt die KI immer wieder dieselben Zeilen, bricht totalScanX diesen Teil ab und streicht die Wiederholungen.
+**Breite Seiten mit Spalten**, zum Beispiel Speisekarten, Faltblätter, Zeitschriften oder Seiten im Querformat, teilt totalScanX für die KI in mehrere Teile: an den Lücken zwischen den Spalten und zwischen Fotos, Bildunterschriften und Text. Gelesen wird von oben nach unten und von links nach rechts. Leere Ränder und Schnittmarken der Druckerei lässt totalScanX weg. Die Zwischenansagen nennen den Teil, etwa „Die KI schreibt Teil 2 von 5“. Eine Zeitschriftenseite mit mehreren Spalten dauert so ohne schnelle Grafikkarte gut eine Minute, eine große Speisekarte zwei bis drei Minuten, je nach Rechner auch länger. Auf Fotos schreibt die KI manchmal einzelne Wörter, die dort gar nicht stehen. Wiederholt die KI immer wieder dieselben Zeilen, bricht totalScanX diesen Teil ab und streicht die Wiederholungen.
 
-**Gegenprüfung:** Die KI kann Zeilen auslassen oder Preise und Kennzeichen für Allergene falsch lesen. totalScanX vergleicht ihren Text deshalb mit dem Text der PDF-Datei, bei gescannten Seiten mit der Texterkennung durch Tesseract. Was fehlt oder abweicht, steht am Ende der Seite unter „Bitte prüfen“. Bei gescannten Seiten ist auch dieser Vergleich nicht unfehlbar. Bei PDF-Dateien mit Textebene ist der Text, der gleich beim Öffnen erscheint, der zuverlässigste; Strg+Z holt ihn nach dem Neu erkennen zurück.
+**Wenn die KI sich festfährt:** Bei manchen Seiten, vor allem mit großen Fotos, schreibt die KI endlos dasselbe Zeichen. totalScanX liest die Stelle dann von selbst noch bis zu zweimal mit leicht verändertem Bild; das dauert etwas länger. Gelingt es auch dann nicht, meldet das Programm, dass der Text vermutlich unvollständig ist.
+
+**Wichtig:** Die KI kann Zeilen auslassen oder Preise und Kennzeichen für Allergene falsch lesen. Prüfen Sie wichtige Angaben deshalb am Original oder erfassen Sie die Seite zusätzlich mit „Erfassen und lesen“. Bei PDF-Dateien mit Textebene ist der Text, der gleich beim Öffnen erscheint, der zuverlässigste; Strg+Z holt ihn nach dem Neu erkennen zurück.
 
 Wie gut das klappt, hängt von der Schrift ab: Deutliche, ordentliche Handschrift wird meist gut gelesen, eine eilige oder sehr verschnörkelte Schrift dagegen nur teilweise oder fehlerhaft. Eine Auflösung von 300 dpi und eine gerade aufgelegte Seite helfen. Prüfen Sie wichtige Angaben wie Namen, Telefonnummern und Beträge, etwa indem Sie eine sehende Person gegenlesen lassen.
 
@@ -197,7 +199,13 @@ Ist die lokale KI eingerichtet, fragt das Programm, ob sie die Seite neu lesen s
 
 ### Neu erkennen
 
-Gefällt die Qualität nicht, kann die Seite (oder das ganze Dokument) aus dem gespeicherten Originalbild neu erkannt werden. Voraussetzung: Im Profil war „Gescanntes Bild zur Seite speichern (Originalansicht)“ eingeschaltet. Bei geöffneten PDF- und Bilddateien ist das Originalbild immer vorhanden. Der bisherige Text der Seite wird ersetzt (Strg+Z macht das rückgängig). Für die Neuerkennung wirkt die vorübergehende Umschaltung „Spalten erkennen“. Erkannt wird mit dem aktiven Profil; das Programm sagt „Neu erkennen mit“ und den Namen des Profils an. Wie beim Erfassen erscheint kein Fortschrittsdialog: Der aktuelle Schritt steht in der Statusleiste, der Arbeitston läuft (wenn das Profil ihn vorsieht), bei längeren Vorgängen kommt alle 15 Sekunden eine Ansage, und Esc bricht ab.
+Gefällt die Qualität nicht, kann die Seite (oder das ganze Dokument) aus dem gespeicherten Originalbild neu erkannt werden. Voraussetzung: Im Profil war „Gescanntes Bild zur Seite speichern (Originalansicht)“ eingeschaltet. Bei geöffneten PDF- und Bilddateien ist das Originalbild immer vorhanden. Der bisherige Text der Seite wird ersetzt (Strg+Z macht das rückgängig). Für die Neuerkennung wirkt die vorübergehende Umschaltung „Spalten erkennen“. Erkannt wird mit dem aktiven Profil; das Programm sagt „Neu erkennen mit“ und den Namen des Profils an. Wie beim Erfassen erscheint kein Fortschrittsdialog: Der aktuelle Schritt steht in der Statusleiste, der Arbeitston läuft (wenn das Profil ihn vorsieht), bei längeren Vorgängen kommt alle 15 Sekunden eine Ansage, und Esc bricht ab. Bei mehreren Seiten nennt die Ansage auch die Seite, zum Beispiel „Seite 40 von 76: Die KI schreibt Teil 2 von 5: 60 Prozent.“
+
+**Abbrechen mit Esc:** Seiten, die schon fertig sind, behalten ihren neuen Text. Die angefangene Seite und alle weiteren behalten den bisherigen. totalScanX sagt zum Beispiel „Neu erkennen abgebrochen. 40 von 76 Seiten neu erkannt.“ Strg+Z nimmt auch das zurück.
+
+Kann eine Seite nicht vollständig neu erkannt werden, behält sie ihren bisherigen Text, und die übrigen Seiten werden trotzdem neu erkannt. Am Ende nennt ein Meldungsfenster die betroffenen Seiten. Misslingen zwei Seiten nacheinander wegen eines Fehlers, hört totalScanX auf und behält, was bis dahin fertig ist.
+
+Ein langes Dokument mit der KI neu zu erkennen dauert sehr lange: Rechnen Sie ohne schnelle Grafikkarte mit ein bis zwei Minuten je Seite. Bei PDF-Dateien mit Textebene ist das meist nicht nötig, denn der Text vom Öffnen ist schon der zuverlässigste.
 ## 5. Profile
 
 Ein Profil ist eine Sammlung von Einstellungen zum **Erfassen** und **Verarbeiten**. Das aktive Profil wird in der Statusleiste genannt. Wechseln: Menü Erfassen > Profil. Verwalten: **Einstellungen > Profil-Einstellungen**.
@@ -364,6 +372,7 @@ Die Bearbeitungsfunktionen brauchen den Bearbeitungsmodus (Strg+E), außer Kopie
 - Menü Bearbeiten, Seite verschieben (nach oben/unten, Anfang, Ende, Zielseite oder relativ wie `+2`)
 - Menü Bearbeiten, Seiten neu nummerieren
 - Menü Bearbeiten, Kopf- und Fußzeilen entfernen
+- Strg+Leertaste, Doppelte Leerzeichen entfernen (im ganzen Dokument)
 - Menü Bearbeiten, Wörter zählen
 - Menü Bearbeiten, Korrekturwörterbuch
 - F2, Mit KI bearbeiten
@@ -371,6 +380,8 @@ Die Bearbeitungsfunktionen brauchen den Bearbeitungsmodus (Strg+E), außer Kopie
 **Seiten neu nummerieren**: Die aktuelle Seite bekommt die eingegebene Zahl, alle folgenden werden fortlaufend weitergezählt. Die Zahl muss größer sein als die der vorherigen Seite. Mit dem Kontrollfeld „Auf Originalnummerierung zurücksetzen“ kehren Sie zur laufenden Nummerierung zurück. In „Gehe zu“ gilt die angezeigte Seitenzahl.
 
 **Kopf- und Fußzeilen entfernen**: Entfernt je Seite die erste und/oder letzte nicht leere Zeile des Textes. Das Originalbild bleibt unverändert.
+
+**Doppelte Leerzeichen entfernen** (Strg+Leertaste): Ersetzt im ganzen Dokument mehrere Leerzeichen hintereinander durch ein einziges, auch am Zeilenanfang. Zeilenumbrüche und Tabulatoren bleiben. Danach nennt eine Meldung, wie viele Stellen auf wie vielen Seiten ersetzt wurden, oder dass nichts zu ersetzen war. Strg+Z macht das Ersetzen rückgängig.
 
 **Korrekturwörterbuch**: Ein Wörterbuch aus „falsch erkanntes Wort“ und „Korrektur“ (ganze Wörter, ohne Leerzeichen im falschen Wort; die Korrektur darf Leerzeichen enthalten), optional mit Beachtung der Groß-/Kleinschreibung. Es wird bei jedem Scan automatisch angewendet (Profil-Einstellung) und kann mit „Auf Dokument anwenden“ nachträglich auf das ganze Dokument angewendet werden.
 
@@ -450,7 +461,7 @@ Scannertasten: Bei WIA-Scannern liest das Programm aus dem Treiber, welche Taste
 - **Beim Start nach Updates suchen** (Allgemeine Einstellungen, Registerkarte Allgemein): ein- oder ausschalten.
 - **Protokolldatei totalScanX.log schreiben**: Standard ist aus. Eingeschaltet schreibt das Programm Start, Scans, Dateivorgänge und Fehler in die Protokolldatei (siehe Abschnitt 14). Gilt sofort.
 - **tsx-Dateien mit totalScanX öffnen (Eingabe oder Doppelklick im Explorer)**: Trägt totalScanX bei Windows als Programm für tsx-Dateien ein, nur für Ihr Benutzerkonto und ohne Sicherheitsabfrage. Ausschalten entfernt den Eintrag wieder. Haben Sie in Windows selbst schon ein anderes Programm für tsx-Dateien gewählt, hat diese Wahl Vorrang; totalScanX sagt dann, wie Sie das ändern: im Explorer auf einer tsx-Datei die Anwendungstaste, „Öffnen mit“ > „Andere App auswählen“, totalScanX wählen und „Immer“. Wenn Sie die Programmdatei an einen anderen Ort verschieben, schalten Sie die Einstellung bitte aus und wieder ein.
-- **Wichtige Meldungen direkt über NVDA sprechen**: Mit dem Screenreader NVDA sagt totalScanX dann Meldungen sofort an und zeigt sie auf der Braillezeile, zum Beispiel „Seite 3 von 12“ beim Blättern mit Strg+Bild auf/ab, „Gespeichert“ nach Strg+S, „Bearbeitungsmodus“ / „Nur-Lese-Modus“ bei Strg+E, „Originalansicht“ / „Textansicht“, „Bild nach rechts gedreht“, „Zoom 125 Prozent“ (auch „Größter Zoom erreicht“), „Auf Seitenbreite gezoomt, Zoom 76 Prozent“ sowie Meldungen wie „Seite gelöscht“. Dafür braucht das Programm den **NVDA Controller Client** von NV Access (kleine Datei, etwa 4,5 MB Download, Lizenz LGPL 2.1). Er wird nur nach Ihrer Zustimmung aus dem Internet geladen und neben dem Programm im Ordner „nvda“ gespeichert. Beim Programmstart fragt totalScanX einmal danach, wenn NVDA läuft. Antworten Sie mit „Nein“, wird das gemerkt und nicht erneut gefragt; Sie können es hier jederzeit nachholen (Kontrollfeld einschalten, die Datei wird dann geladen). Ausschalten stellt die Ansagen wieder ab. Läuft NVDA nicht, geschieht nichts. Die Statuszeile wird weiterhin gefüllt.
+- **Wichtige Meldungen direkt über NVDA sprechen**: Mit dem Screenreader NVDA sagt totalScanX dann Meldungen sofort an und zeigt sie auf der Braillezeile, zum Beispiel „Seite 3 von 12“ beim Blättern mit Strg+Bild auf/ab, „Gespeichert“ nach Strg+S, „Bearbeitungsmodus“ / „Nur-Lese-Modus“ bei Strg+E, „Originalansicht“ / „Textansicht“, „Bild nach rechts gedreht“, „Zoom 125 Prozent“ (auch „Größter Zoom erreicht“), „Auf Seitenbreite gezoomt, Zoom 76 Prozent“ sowie Meldungen wie „Seite gelöscht“. Dafür braucht das Programm den **NVDA Controller Client** von NV Access (kleine Datei, etwa 4,5 MB Download, Lizenz LGPL 2.1). Er wird nur nach Ihrer Zustimmung aus dem Internet geladen und neben dem Programm im Ordner „nvda“ gespeichert. Beim Programmstart fragt totalScanX einmal danach, wenn NVDA läuft. Antworten Sie mit „Nein“, wird das gemerkt und nicht erneut gefragt; Sie können es hier jederzeit nachholen (Kontrollfeld einschalten, die Datei wird dann geladen). Ausschalten stellt die Ansagen wieder ab. Läuft NVDA nicht, geschieht nichts. **Angesagt wird nur, solange totalScanX im Vordergrund ist:** Wechseln Sie während einer langen Aufgabe mit Alt+Tab in ein anderes Programm, bleibt totalScanX dort still, in Sprache und Braille, auch wenn die Aufgabe fertig ist. Der erfasste Text wird dann auch nicht vorgelesen. Zurück in totalScanX steht der Stand in der Statusleiste. Die Statuszeile wird weiterhin gefüllt.
 
 Alle Einstellungen werden in `%APPDATA%\totalScanX\settings.json` gespeichert, das Korrekturwörterbuch daneben in `corrections.json` (Abschnitt 8).
 
@@ -466,7 +477,7 @@ Für „Erfassen mit KI“ lädt das Programm auf Wunsch eine lokale KI-Software
 - **Unterstützte Scanner**: zeigt eine Liste der Scanner, mit denen totalScanX bei Anwendern erfolgreich gescannt hat, sortiert nach Hersteller. Jede Zeile nennt Hersteller, Scanner und in Klammern die Anschlussart (WIA, TWAIN oder TWAIN 32 Bit), zum Beispiel „Canon \ CanoScan LiDE 400 (WIA)“. Mit dem Anfangsbuchstaben springen Sie zum Hersteller; Esc schließt. Die Liste wird bei jedem Öffnen aus dem Internet geladen. Ist der Server nicht erreichbar, sehen Sie die zuletzt geladene Liste mit ihrem Datum. Fehlt Ihr Scanner in der Liste, kann er trotzdem funktionieren.
   - **Meine Scanner hinzufügen**: totalScanX merkt sich ab Version 2026.12.11 auf Ihrem Computer jeden Scanner, mit dem ein Scan gelungen ist und der noch nicht in der Liste steht. Mit dieser Schaltfläche nehmen Sie ihn in die Liste auf. Vorher zeigt eine Rückfrage genau die Einträge, die hinzugefügt werden: Hersteller, Scanner und Anschlussart. Mit **Hinzufügen** werden sie übertragen und sind dann für alle Anwender sichtbar, mit **Abbrechen** oder Esc wird nichts hinzugefügt. Sobald der Server die Einträge bestätigt hat, löscht totalScanX sie auf Ihrem Computer. Klappt die Übertragung nicht, bleiben sie gemerkt, und Sie können es später erneut versuchen.
 - **Über**: Programmname, Versionsnummer und Copyright, dazu die Nutzungsbedingungen: totalScanX ist kostenlos und darf unverändert und unentgeltlich weitergegeben werden; für das Programm und die Scanergebnisse wird keine Haftung übernommen; es ist ein privates Projekt ohne Anspruch auf Hilfe oder Weiterentwicklung. Hilfe gibt es per E-Mail an totalScanX@nvda-nachhaltig.de. Der Text steht in einem schreibgeschützten Feld, das Sie mit den Pfeiltasten zeilenweise lesen. **E-Mail schreiben** öffnet Ihr E-Mail-Programm mit dieser Adresse; **Schließen** oder Esc schließt das Fenster. Die Versionsnummer ist das Datum der letzten Änderung im Format JJJJ.MM.TT; erscheinen an einem Tag mehrere Versionen, bekommt die spätere eine Zusatzzahl, zum Beispiel 2026.11.25.1.
-- **Nach Updates suchen**: prüft die Veröffentlichungen auf GitHub (https://github.com/nvda-nachhaltig/totalScanX/releases). Gibt es eine neuere Version, fragt das Programm, ob es sie herunterladen und installieren soll. Vorher werden ungespeicherte Dokumente abgefragt. Dann lädt es die neue Programmdatei (Esc bricht ab), beendet sich, ersetzt die Programmdatei und startet neu. Das dauert nach dem Beenden einige Sekunden. Die neue Version steht dort auch zum Herunterladen von Hand bereit: unter „Assets“ die Datei totalScanX.exe.
+- **Nach Updates suchen**: prüft die Veröffentlichungen auf GitHub (https://github.com/nvda-nachhaltig/totalScanX/releases). Gibt es eine neuere Version, fragt das Programm, ob es sie herunterladen und installieren soll. Was darin neu ist, steht nach dem Update in diesem Handbuch unter der Überschrift „Änderungsverlauf“; darauf weist auch die Meldung hin. Vorher werden ungespeicherte Dokumente abgefragt. Dann lädt es die neue Programmdatei (Esc bricht ab), beendet sich, ersetzt die Programmdatei und startet neu. Das dauert nach dem Beenden einige Sekunden. Die neue Version steht dort auch zum Herunterladen von Hand bereit: unter „Assets“ die Datei totalScanX.exe.
 - **totalScanX entfernen vorbereiten**: trägt vor dem Löschen von totalScanX alles aus, was es in Windows eingerichtet hat (tsx-Dateien, Startmenü, Desktop, Scannertasten), öffnet den Programmordner im Explorer und beendet totalScanX. Ihre Dokumente und Einstellungen bleiben erhalten, ebenso ein in Windows installiertes Tesseract OCR. Wie Sie totalScanX vollständig entfernen, steht in Abschnitt 1 unter „Deinstallation“.
 
 ## 14. Protokolldatei
@@ -542,6 +553,7 @@ Bitte schicken Sie bei Problemen diese Datei mit.
 - Strg+F, Suchen
 - Strg+Umschalt+F, Weitersuchen
 - Strg+H, Ersetzen
+- Strg+Leertaste (nur im Bearbeitungsmodus), Doppelte Leerzeichen entfernen
 - Strg+E, Bearbeitungsmodus ein/aus
 - Strg+Eingabe, Seitenumbruch einfügen
 - Strg+Umschalt+Entf, Seitenumbruch löschen
@@ -582,6 +594,18 @@ Bitte schicken Sie bei Problemen diese Datei mit.
 ---
 
 ## Änderungsverlauf
+
+### Version 2026.12.29
+
+- totalScanX spricht nur noch über NVDA, solange es im Vordergrund ist. Arbeiten Sie während einer langen Aufgabe in einem anderen Programm, stören dort keine Zwischenmeldungen mehr.
+- Neu erkennen für das ganze Dokument: Brechen Sie mit Esc ab, bleiben die schon fertigen Seiten erhalten. Die Zwischenansagen nennen jetzt auch die Seite, zum Beispiel „Seite 40 von 76“.
+- Die Meldung über ein Update nennt jetzt, wo Sie danach nachlesen können, was neu ist: im Handbuch unter der Überschrift „Änderungsverlauf“.
+- „Erfassen mit KI“ und „Neu erkennen“ brechen nicht mehr mit der Meldung „prediction aborted, token repeat limit reached“ ab, wenn die KI endlos dasselbe Zeichen schreibt. totalScanX liest die Stelle bis zu zweimal mit leicht verändertem Bild neu.
+- Neu erkennen für das ganze Dokument: Misslingt eine Seite, gehen die anderen nicht mehr verloren. Die Seite behält ihren bisherigen Text, und am Ende wird sie genannt.
+- „Erfassen mit KI“ und „Neu erkennen“ lesen breite Seiten mit Fotos und mehreren Spalten deutlich genauer. totalScanX trennt jetzt auch Fotos, Bildunterschriften und Spalten voneinander, lässt leere Ränder und Schnittmarken weg und gibt der KI die Schrift größer. Eine breite Seite kann dadurch etwas länger dauern.
+- Leere Bereiche einer Seite hinterlassen im Text der KI keine überflüssigen Zeichen wie „```markdown“ mehr.
+- Neu im Menü Bearbeiten: „Doppelte Leerzeichen entfernen“ (Strg+Leertaste) ersetzt im ganzen Dokument doppelte Leerzeichen durch ein einziges und meldet, wie viele Stellen es waren.
+- Unter dem Text von „Erfassen mit KI“ steht kein Abschnitt „Bitte prüfen“ mehr. Die zusätzliche Prüfung entfällt, dadurch ist die Seite auch etwas schneller fertig.
 
 ### Version 2026.12.26
 
