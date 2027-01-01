@@ -1,6 +1,6 @@
 # totalScanX – Handbuch
 
-Version 2026.12.29 · Copyright © Rainer Brell
+Version 2027.01.01 · Copyright © Rainer Brell
 
 **Papier auflegen, Leertaste drücken, lesen.** So einfach kommt Gedrucktes mit totalScanX zu Ihnen: der Brief vom Amt, die Rechnung, das Lieblingsrezept oder ein ganzes Buch. totalScanX ist für blinde und sehbehinderte Menschen gemacht und lässt sich vollständig mit der Tastatur bedienen. Liegt das Blatt auf dem Kopf, dreht das Programm es von selbst richtig herum.
 
@@ -215,7 +215,6 @@ Ein Profil ist eine Sammlung von Einstellungen zum **Erfassen** und **Verarbeite
 - **Erfassen und lesen**: Eine Seite erfassen, erkennen, ans Dokumentende anhängen, Cursor auf die neue Seite. Voreinstellung.
 - **Erfassen mit KI**: Wie oben, aber die Erkennung übernimmt die lokale KI statt Tesseract. Damit lässt sich auch Handschrift lesen (siehe Abschnitt 4, Handschrift lesen).
 - **Erfassen mit Windows-Texterkennung**: Wie „Erfassen und lesen“, aber die Erkennung übernimmt die in Windows eingebaute Texterkennung statt Tesseract (siehe Abschnitt 4, Windows-Texterkennung).
-- **Erfassen im Hintergrund**: Neue Seite wird angehängt, der Cursor bleibt an der aktuellen Lesestelle.
 - **Nur Bild erfassen**: Scannt nur und speichert eine Bilddatei (TIFF, PNG, JPEG, BMP oder PDF), ohne Erkennung.
 - **Postsortierungsvorschau**: Erfasst nur die oberen 30 Prozent, ohne Spaltenerkennung, ersetzt die aktuelle Seite. Gedacht für Briefumschläge.
 - **Mehrseiten - Für jede Seite nachfragen**: Nach jeder Seite fragt ein Dialog: *Nächste Seite erfassen*, *Stapel umdrehen und Rückseiten erfassen* oder *Erfassung beenden*.
@@ -253,7 +252,7 @@ Die Liste zeigt alle Profile, das aktive mit „aktiv“. Schaltflächen: **Bear
 - **Zeilenumbrüche beibehalten**: sonst werden Zeilen eines Absatzes zusammengezogen und Trennstriche aufgelöst.
 - **Spaltenerkennung**: Spalten erkennen (Zeitungen) oder Spalten ignorieren (Rechnungen, Briefe über die ganze Breite).
 - **Doppelseite in zwei Seiten teilen**.
-- **Nach dem Erkennen**: zur neuen Seite springen oder an der aktuellen Lesestelle bleiben.
+- **Nach dem Erkennen**: zur neuen Seite springen oder an der aktuellen Lesestelle bleiben. Das zweite ist praktisch, wenn Sie beim Lesen zwischendurch eine Seite anhängen und Ihre Stelle behalten möchten.
 
 ### Registerkarte „Kopie“
 
@@ -371,7 +370,7 @@ Die Bearbeitungsfunktionen brauchen den Bearbeitungsmodus (Strg+E), außer Kopie
 - Strg+Entf, Aktuelle Seite löschen (mit Rückfrage)
 - Menü Bearbeiten, Seite verschieben (nach oben/unten, Anfang, Ende, Zielseite oder relativ wie `+2`)
 - Menü Bearbeiten, Seiten neu nummerieren
-- Menü Bearbeiten, Kopf- und Fußzeilen entfernen
+- Strg+Umschalt+Leertaste, Leerzeilen entfernen (im ganzen Dokument, auf Wunsch auch Kopf- und Fußzeilen)
 - Strg+Leertaste, Doppelte Leerzeichen entfernen (im ganzen Dokument)
 - Menü Bearbeiten, Wörter zählen
 - Menü Bearbeiten, Korrekturwörterbuch
@@ -379,7 +378,15 @@ Die Bearbeitungsfunktionen brauchen den Bearbeitungsmodus (Strg+E), außer Kopie
 
 **Seiten neu nummerieren**: Die aktuelle Seite bekommt die eingegebene Zahl, alle folgenden werden fortlaufend weitergezählt. Die Zahl muss größer sein als die der vorherigen Seite. Mit dem Kontrollfeld „Auf Originalnummerierung zurücksetzen“ kehren Sie zur laufenden Nummerierung zurück. In „Gehe zu“ gilt die angezeigte Seitenzahl.
 
-**Kopf- und Fußzeilen entfernen**: Entfernt je Seite die erste und/oder letzte nicht leere Zeile des Textes. Das Originalbild bleibt unverändert.
+**Leerzeilen entfernen** (Strg+Umschalt+Leertaste): Öffnet einen Dialog mit fünf Kontrollfeldern. Die Auswahl gilt für alle Seiten des Dokuments. Die ersten drei Felder sind schon eingeschaltet, meist genügt also die Eingabetaste:
+
+- Alle Leerzeilen am Seitenanfang entfernen
+- Alle Leerzeilen am Seitenende entfernen
+- Mehrere Leerzeilen in der Mitte auf eine verkürzen: Einzelne Leerzeilen zwischen Absätzen bleiben erhalten.
+- Kopfzeile löschen: löscht auf jeder Seite die erste Zeile mit Text. Dieses Feld ist ausgeschaltet, weil dabei Text verloren geht.
+- Fußzeile löschen: löscht auf jeder Seite die letzte Zeile mit Text, zum Beispiel die Seitenzahl. Auch dieses Feld ist ausgeschaltet.
+
+Zeilen, die nur Leerzeichen oder Tabulatoren enthalten, zählen als leer. Seiten mit nur einer Textzeile behalten diese immer. Danach nennt eine Meldung, wie viele Zeilen auf wie vielen Seiten entfernt wurden. Strg+Z macht das Entfernen rückgängig. Das Originalbild bleibt unverändert.
 
 **Doppelte Leerzeichen entfernen** (Strg+Leertaste): Ersetzt im ganzen Dokument mehrere Leerzeichen hintereinander durch ein einziges, auch am Zeilenanfang. Zeilenumbrüche und Tabulatoren bleiben. Danach nennt eine Meldung, wie viele Stellen auf wie vielen Seiten ersetzt wurden, oder dass nichts zu ersetzen war. Strg+Z macht das Ersetzen rückgängig.
 
@@ -476,8 +483,8 @@ Für „Erfassen mit KI“ lädt das Programm auf Wunsch eine lokale KI-Software
 - **Erste Schritte**: zeigt die kurze Einstiegshilfe mit Scanner, aktivem Profil und den wichtigsten Tasten, die nach dem ersten Start einmalig als Meldung „totalScanX ist bereit“ erscheint.
 - **Unterstützte Scanner**: zeigt eine Liste der Scanner, mit denen totalScanX bei Anwendern erfolgreich gescannt hat, sortiert nach Hersteller. Jede Zeile nennt Hersteller, Scanner und in Klammern die Anschlussart (WIA, TWAIN oder TWAIN 32 Bit), zum Beispiel „Canon \ CanoScan LiDE 400 (WIA)“. Mit dem Anfangsbuchstaben springen Sie zum Hersteller; Esc schließt. Die Liste wird bei jedem Öffnen aus dem Internet geladen. Ist der Server nicht erreichbar, sehen Sie die zuletzt geladene Liste mit ihrem Datum. Fehlt Ihr Scanner in der Liste, kann er trotzdem funktionieren.
   - **Meine Scanner hinzufügen**: totalScanX merkt sich ab Version 2026.12.11 auf Ihrem Computer jeden Scanner, mit dem ein Scan gelungen ist und der noch nicht in der Liste steht. Mit dieser Schaltfläche nehmen Sie ihn in die Liste auf. Vorher zeigt eine Rückfrage genau die Einträge, die hinzugefügt werden: Hersteller, Scanner und Anschlussart. Mit **Hinzufügen** werden sie übertragen und sind dann für alle Anwender sichtbar, mit **Abbrechen** oder Esc wird nichts hinzugefügt. Sobald der Server die Einträge bestätigt hat, löscht totalScanX sie auf Ihrem Computer. Klappt die Übertragung nicht, bleiben sie gemerkt, und Sie können es später erneut versuchen.
-- **Über**: Programmname, Versionsnummer und Copyright, dazu die Nutzungsbedingungen: totalScanX ist kostenlos und darf unverändert und unentgeltlich weitergegeben werden; für das Programm und die Scanergebnisse wird keine Haftung übernommen; es ist ein privates Projekt ohne Anspruch auf Hilfe oder Weiterentwicklung. Hilfe gibt es per E-Mail an totalScanX@nvda-nachhaltig.de. Der Text steht in einem schreibgeschützten Feld, das Sie mit den Pfeiltasten zeilenweise lesen. **E-Mail schreiben** öffnet Ihr E-Mail-Programm mit dieser Adresse; **Schließen** oder Esc schließt das Fenster. Die Versionsnummer ist das Datum der letzten Änderung im Format JJJJ.MM.TT; erscheinen an einem Tag mehrere Versionen, bekommt die spätere eine Zusatzzahl, zum Beispiel 2026.11.25.1.
-- **Nach Updates suchen**: prüft die Veröffentlichungen auf GitHub (https://github.com/nvda-nachhaltig/totalScanX/releases). Gibt es eine neuere Version, fragt das Programm, ob es sie herunterladen und installieren soll. Was darin neu ist, steht nach dem Update in diesem Handbuch unter der Überschrift „Änderungsverlauf“; darauf weist auch die Meldung hin. Vorher werden ungespeicherte Dokumente abgefragt. Dann lädt es die neue Programmdatei (Esc bricht ab), beendet sich, ersetzt die Programmdatei und startet neu. Das dauert nach dem Beenden einige Sekunden. Die neue Version steht dort auch zum Herunterladen von Hand bereit: unter „Assets“ die Datei totalScanX.exe.
+- **Über**: Programmname, Versionsnummer und Copyright, dazu die Nutzungsbedingungen: totalScanX ist kostenlos und darf unverändert und unentgeltlich weitergegeben werden; für das Programm und die Scanergebnisse wird keine Haftung übernommen; es ist ein privates Projekt ohne Anspruch auf Hilfe oder Weiterentwicklung. Hilfe gibt es per E-Mail an totalScanX@nvda-nachhaltig.de. Der Text steht in einem schreibgeschützten Feld, das Sie mit den Pfeiltasten zeilenweise lesen. **E-Mail schreiben** öffnet Ihr E-Mail-Programm mit dieser Adresse; **Schließen** oder Esc schließt das Fenster. Die Versionsnummer ist das Datum der letzten Änderung im Format JJJJ.MM.TT; erscheinen an einem Tag mehrere Versionen, bekommt die spätere eine Zusatzzahl, zum Beispiel 2026.11.25.1. Außerdem steht dort die Adresse, unter der sich immer die neueste Version direkt herunterladen lässt: https://github.com/nvda-nachhaltig/totalScanX/releases/latest/download/totalScanX.exe. Die Schaltfläche **Download-Adresse kopieren** legt sie in die Zwischenablage, zum Beispiel für eine E-Mail an Bekannte.
+- **Nach Updates suchen**: prüft die Veröffentlichungen auf GitHub (https://github.com/nvda-nachhaltig/totalScanX/releases). Gibt es eine neuere Version, fragt das Programm, ob es sie herunterladen und installieren soll. Was darin neu ist, steht nach dem Update in diesem Handbuch unter der Überschrift „Änderungsverlauf“; darauf weist auch die Meldung hin. Vorher werden ungespeicherte Dokumente abgefragt. Dann lädt es die neue Programmdatei (Esc bricht ab), beendet sich, ersetzt die Programmdatei und startet neu. Das dauert nach dem Beenden einige Sekunden. Lässt sich die Programmdatei nicht ersetzen, startet nach etwa zwei Minuten wieder die bisherige Version und meldet, dass das Update nicht installiert wurde. Die neue Version steht dort auch zum Herunterladen von Hand bereit: unter „Assets“ die Datei totalScanX.exe.
 - **totalScanX entfernen vorbereiten**: trägt vor dem Löschen von totalScanX alles aus, was es in Windows eingerichtet hat (tsx-Dateien, Startmenü, Desktop, Scannertasten), öffnet den Programmordner im Explorer und beendet totalScanX. Ihre Dokumente und Einstellungen bleiben erhalten, ebenso ein in Windows installiertes Tesseract OCR. Wie Sie totalScanX vollständig entfernen, steht in Abschnitt 1 unter „Deinstallation“.
 
 ## 14. Protokolldatei
@@ -554,6 +561,7 @@ Bitte schicken Sie bei Problemen diese Datei mit.
 - Strg+Umschalt+F, Weitersuchen
 - Strg+H, Ersetzen
 - Strg+Leertaste (nur im Bearbeitungsmodus), Doppelte Leerzeichen entfernen
+- Strg+Umschalt+Leertaste, Leerzeilen entfernen
 - Strg+E, Bearbeitungsmodus ein/aus
 - Strg+Eingabe, Seitenumbruch einfügen
 - Strg+Umschalt+Entf, Seitenumbruch löschen
@@ -589,11 +597,20 @@ Bitte schicken Sie bei Problemen diese Datei mit.
 - Meldung „Die Erkennung ist unsicher“: Seite gerade und vollständig auflegen, Deckel schließen, bei kleiner Schrift die Auflösung im Profil erhöhen; oder die Seite mit der lokalen KI neu lesen lassen.
 - Hörfassung: keine oder nur englische Stimme: In den Windows-Einstellungen unter Zeit und Sprache > Sprachausgabe eine deutsche Stimme hinzufügen.
 - „In allen Dokumenten suchen“ findet nichts: Durchsucht wird nur der Ordner für Ihre Dokumente (Einstellungen > Allgemeine Einstellungen) mit Unterordnern, und nur .tsx- und .txt-Dateien.
+- Meldung „Update nicht installiert“, oder totalScanX fragt nach dem Update immer wieder nach demselben Update: Windows neu starten und danach Hilfe > Nach Updates suchen wählen. Fragt eine Version bis 2026.12.29 beim Start zuerst nach dem Update, dort „Nein“ wählen, die Frage nach den Verknüpfungen beantworten, Windows neu starten und das Update erst dann bestätigen.
 - Etwas anderes: Datei `totalScanX.log` ansehen und weitergeben.
 
 ---
 
 ## Änderungsverlauf
+
+### Version 2027.01.01
+
+- Das Profil „Erfassen im Hintergrund“ ist entfallen, denn totalScanX erfasst mit jedem Profil im Hintergrund. Haben Sie es zuletzt benutzt, geändert oder auf eine Scannertaste gelegt, bleibt es als eigenes Profil erhalten. Soll der Cursor nach dem Erfassen an der Lesestelle bleiben, stellen Sie das im Profil unter „Nach dem Erkennen“ ein. Im Menü Profil rücken die folgenden Profile um eine Ziffer auf, „Nur Bild erfassen“ hat jetzt zum Beispiel die 4.
+- Neu im Menü Bearbeiten: „Leerzeilen entfernen“ (Strg+Umschalt+Leertaste) entfernt im ganzen Dokument alle Leerzeilen am Anfang und Ende der Seiten und verkürzt mehrere Leerzeilen in der Mitte auf eine. Der bisherige Menüpunkt „Kopf- und Fußzeilen entfernen“ ist darin enthalten: Die beiden Felder dafür sind ausgeschaltet und lassen sich bei Bedarf einschalten.
+- Hilfe > Über nennt jetzt die Adresse, unter der sich immer die neueste Version direkt herunterladen lässt. Mit der Schaltfläche „Download-Adresse kopieren“ kommt sie in die Zwischenablage, zum Beispiel zum Weitergeben per E-Mail.
+- Das Update beim Start wird jetzt zuverlässig installiert. Bisher konnte totalScanX nach dem „Ja“ unsichtbar weiterlaufen, wenn noch die Frage nach den Verknüpfungen oder die Meldung „totalScanX ist bereit“ ausstand. Dann startete wieder die alte Version und fragte erneut nach demselben Update.
+- Lässt sich ein Update nicht installieren, sagt totalScanX das beim nächsten Start und nennt, was zu tun ist.
 
 ### Version 2026.12.29
 
